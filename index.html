@@ -127,33 +127,33 @@ dialog input:focus{outline:0;border-color:var(--wave)}
 #lightbox .nb{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.4rem;cursor:pointer}
 #lightbox .pv{left:.8rem}#lightbox .nx{right:.8rem}#lightbox .cl{top:.8rem;right:.8rem;transform:none}
 @media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal .g1{grid-column:span 2}.gal .g4{grid-column:span 2}}
-/* Snoes chat */
+/* Gully chat */
 #jb{position:fixed;right:1rem;bottom:1rem;z-index:35;display:flex;align-items:center;gap:.55rem;border:0;border-radius:99px;padding:.2rem 1.1rem .2rem .2rem;background:var(--gold);color:var(--ink);font:700 .9rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(8,58,82,.35);transition:transform .2s}
 #jb:hover{transform:translateY(-2px)}
 .av{width:52px;height:52px;border-radius:50%;background:#fff;overflow:hidden;flex:none;display:block}
 .av svg{width:100%;height:100%;display:block}
-.snoes *{transform-box:fill-box}
-.snoes .head{transform-origin:50% 100%;animation:sHead 2.6s ease-in-out infinite}
+.gully *{transform-box:fill-box}
+.gully .head{transform-origin:50% 100%;animation:sHead 2.6s ease-in-out infinite}
 @keyframes sHead{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.snoes .earL{transform-origin:75% 85%;animation:sEarL 3.6s ease-in-out infinite}
-.snoes .earR{transform-origin:25% 85%;animation:sEarR 3.6s ease-in-out .5s infinite}
+.gully .earL{transform-origin:75% 85%;animation:sEarL 3.6s ease-in-out infinite}
+.gully .earR{transform-origin:25% 85%;animation:sEarR 3.6s ease-in-out .5s infinite}
 @keyframes sEarL{0%,78%,100%{transform:rotate(0)}86%{transform:rotate(-10deg)}93%{transform:rotate(4deg)}}
 @keyframes sEarR{0%,78%,100%{transform:rotate(0)}86%{transform:rotate(10deg)}93%{transform:rotate(-4deg)}}
-.snoes .eyesClosed{opacity:0;animation:sShut 4.2s infinite}
-.snoes .eyesOpen{animation:sOpen 4.2s infinite}
+.gully .eyesClosed{opacity:0;animation:sShut 4.2s infinite}
+.gully .eyesOpen{animation:sOpen 4.2s infinite}
 @keyframes sOpen{0%,91%,100%{opacity:1}93%,97%{opacity:0}}
 @keyframes sShut{0%,91%,100%{opacity:0}93%,97%{opacity:1}}
-.snoes .mouth{transform-origin:50% 0}
-.talk .snoes .mouth{animation:sTalk .3s ease-in-out infinite alternate}
+.gully .mouth{transform-origin:50% 0}
+.talk .gully .mouth{animation:sTalk .3s ease-in-out infinite alternate}
 @keyframes sTalk{from{transform:scaleY(1)}to{transform:scaleY(.4)}}
-.snoes .armL{transform-origin:88% 85%;animation:sWaveL 6s ease-in-out infinite}
-.snoes .armR{transform-origin:12% 85%;animation:sWaveR 6s ease-in-out .4s infinite}
+.gully .armL{transform-origin:88% 85%;animation:sWaveL 6s ease-in-out infinite}
+.gully .armR{transform-origin:12% 85%;animation:sWaveR 6s ease-in-out .4s infinite}
 @keyframes sWaveL{0%,68%,100%{transform:rotate(0)}74%{transform:rotate(-18deg)}80%{transform:rotate(6deg)}86%{transform:rotate(-16deg)}92%{transform:rotate(0)}}
 @keyframes sWaveR{0%,68%,100%{transform:rotate(0)}74%{transform:rotate(18deg)}80%{transform:rotate(-6deg)}86%{transform:rotate(16deg)}92%{transform:rotate(0)}}
-.snoes .sparks{animation:sSpark 2.2s ease-in-out infinite}
+.gully .sparks{animation:sSpark 2.2s ease-in-out infinite}
 @keyframes sSpark{0%,100%{opacity:1}50%{opacity:.35}}
-.talk .snoes .armL,.talk .snoes .armR{animation-duration:1.6s}
-@media(prefers-reduced-motion:reduce){.snoes *{animation:none!important}}
+.talk .gully .armL,.talk .gully .armR{animation-duration:1.6s}
+@media(prefers-reduced-motion:reduce){.gully *{animation:none!important}}
 .av img{width:100%;height:100%;object-fit:contain;transform:scale(1.28);display:block}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-3px) rotate(-3deg)}55%{transform:translateY(-3px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.av{animation:none}}
@@ -272,9 +272,9 @@ body{padding-bottom:5rem}
 <p id="ce" class="err" role="alert"></p>
 <div class="row2"><button type="button" class="btn" id="cx" data-t="ccancel" style="background:transparent;color:var(--ink)"></button><button class="btn gold" data-t="cgo"></button></div>
 </form></dialog>
-<button id="jb" aria-label="Chat"><span class="av"><img src="fotos/snoes.webp" alt="Snoes"/></span><span class="l" data-t="jbtn"></span></button>
-<div id="jp" role="dialog" aria-label="Snoes">
-<header><span class="av"><img src="fotos/snoes.webp" alt=""/></span><div><b>Snoes</b><small data-t="jsub"></small></div><button id="jx" aria-label="Close">×</button></header>
+<button id="jb" aria-label="Chat"><span class="av"><img src="fotos/gully.webp" alt="Gully"/></span><span class="l" data-t="jbtn"></span></button>
+<div id="jp" role="dialog" aria-label="Gully">
+<header><span class="av"><img src="fotos/gully.webp" alt=""/></span><div><b>Gully</b><small data-t="jsub"></small></div><button id="jx" aria-label="Close">×</button></header>
 <div id="jm" aria-live="polite"></div>
 <form id="jf"><input id="ji" maxlength="600" autocomplete="off" data-ph="jph" required/><button aria-label="Send">➤</button></form>
 <div class="jn" data-t="jnote"></div>
@@ -285,28 +285,28 @@ body{padding-bottom:5rem}
 
 <script>
 const T={
-nl:{jbtn:"Vraag Snoes",jsub:"AI-assistent van Zeedijk 44",jgreet:"Kriew! Ik ben Snoes, de AI-assistent van Zeedijk 44. Vraag me gerust alles over het penthouse, de buurt of je verblijf.",jph:"Stel je vraag…",jnote:"Snoes is een AI en kan fouten maken. Voor zekerheid: boek direct via WhatsApp.",jerr:"Oei, ik doe even een dutje. Probeer straks opnieuw of gebruik de knop Direct boeken.",jhint:["Hoeveel personen kunnen slapen?","Wat is er te doen in De Panne?","Is parkeren mogelijk?"],k_gal:"Foto's",h_gal:"Kijk binnen",gcap:["Living met terras","Keuken en gang","Gang en terrasdeur","Strand vanuit het penthouse","Slaapkamer met opklapbed"],cq:"Even checken of je geen robot bent",ccancel:"Annuleer",cgo:"Open WhatsApp",cerr:"Fout, probeer opnieuw",dbtn:"Direct boeken · goedkoper",perk:"Direct boeken bij ons is goedkoper dan via Airbnb of Booking.com, met exact dezelfde service en dezelfde zorg.",wam:"Hallo! Ik wil graag direct boeken voor Zeedijk 44",eyebrow:"Aan zee",h1:"Wakker worden met de zee",sub:"Gerenoveerd penthouse op de 9de verdieping met frontaal zeezicht en twee zonneterrassen.",in:"Aankomst",out:"Vertrek",cta:"Boek je verblijf",
+nl:{jbtn:"Vraag Gully",jsub:"AI-assistent van Zeedijk 44",jgreet:"Kriew! Ik ben Gully, de AI-assistent van Zeedijk 44. Vraag me gerust alles over het penthouse, de buurt of je verblijf.",jph:"Stel je vraag…",jnote:"Gully is een AI en kan fouten maken. Voor zekerheid: boek direct via WhatsApp.",jerr:"Oei, ik doe even een dutje. Probeer straks opnieuw of gebruik de knop Direct boeken.",jhint:["Hoeveel personen kunnen slapen?","Wat is er te doen in De Panne?","Is parkeren mogelijk?"],k_gal:"Foto's",h_gal:"Kijk binnen",gcap:["Living met terras","Keuken en gang","Gang en terrasdeur","Strand vanuit het penthouse","Slaapkamer met opklapbed"],cq:"Even checken of je geen robot bent",ccancel:"Annuleer",cgo:"Open WhatsApp",cerr:"Fout, probeer opnieuw",dbtn:"Direct boeken · goedkoper",perk:"Direct boeken bij ons is goedkoper dan via Airbnb of Booking.com, met exact dezelfde service en dezelfde zorg.",wam:"Hallo! Ik wil graag direct boeken voor Zeedijk 44",eyebrow:"Aan zee",h1:"Wakker worden met de zee",sub:"Gerenoveerd penthouse op de 9de verdieping met frontaal zeezicht en twee zonneterrassen.",in:"Aankomst",out:"Vertrek",cta:"Boek je verblijf",
 k_space:"Het penthouse",h_space:"Ruim, licht en recht op de golven",cap:"Living met zeezicht",m2:"~40 m² binnen + 35 m² terrassen",t1h:"Zee vooraan",space1:"Open uitzicht op de golven vanuit je keuken, zetel en terras. Stijlvol gerenoveerd (2019), speelse kleuren, luxueuze afwerking.",t2h:"Duinen achteraan",space2:"Aan de duinzijde zie je de Houtsaegerduinen en het Calmeynbos. Terrassen sinds 2023, een inklapbaar Auping-bed en domotica.",
 k_am:"Alles aan boord",h_am:"Voorzieningen",am:["Frontaal zeezicht","2 zonneterrassen","Lift","Gratis wifi","Volledig uitgeruste keuken","Nespresso","Wasmachine & droger","Netflix","Werkplek","Hypoallergeen","Gratis parkeren op straat","Privéparking op aanvraag","Babybed op aanvraag"],
 k_loc:"Locatie",h_loc:"Op de dijk, aan het breedste strand van België",loc:"Restaurants, cafés en ijssalons liggen voor de deur, het centrum van De Panne is op wandelafstand. Wandel door Natuurreservaat De Westhoek (2,3 km) of bezoek Plopsaland en het Paul Delvaux Museum.",map:"Open in Maps",
 rev:["“Perfect location with fantastic views.”","“Top Lage, großartiger Ausblick aufs Meer!”","Superhost sinds 13 jaar","Locatie 10 / 10","Gastvrijheid & uitzicht","93% vijf sterren"],
 k_rules:"Voor een fijn verblijf",h_rules:"Zo geniet je het meest",rules:[["clock","Welkom vanaf 16:00"],["box-arrow-right","Uitchecken tot 10:00"],["wind","Rookvrij en lekker fris"],["flower1","Allergievriendelijk, zonder huisdieren"],["moon-stars","Rustige nachten, 22:00 – 07:00"],["sunset","Terras en zonsondergang"]],
 h_book:"Klaar voor zee?",book:"Reserveer via Airbnb of Booking.com, of stuur ons een WhatsApp-bericht.",lic:"Vergunningsnr."},
-en:{jbtn:"Ask Snoes",jsub:"AI assistant of Zeedijk 44",jgreet:"Squawk! I'm Snoes, the AI assistant of Zeedijk 44. Ask me anything about the penthouse, the area or your stay.",jph:"Ask your question…",jnote:"Snoes is an AI and can make mistakes. To be sure: book direct via WhatsApp.",jerr:"Oops, I'm taking a quick nap. Try again later or use the Book direct button.",jhint:["How many people can sleep?","What is there to do in De Panne?","Is parking possible?"],k_gal:"Photos",h_gal:"Take a look inside",gcap:["Living room and terrace","Kitchen and hallway","Hallway and terrace door","Beach seen from the penthouse","Bedroom with fold-away bed"],cq:"Quick check that you are human",ccancel:"Cancel",cgo:"Open WhatsApp",cerr:"Wrong, try again",dbtn:"Book direct · cheaper",perk:"Booking directly with us is cheaper than via Airbnb or Booking.com, with exactly the same service and care.",wam:"Hello! I would like to book Zeedijk 44 directly",eyebrow:"By the sea",h1:"Wake up to the sea",sub:"Renovated 9th-floor penthouse with a frontal sea view and two sun terraces.",in:"Arrival",out:"Departure",cta:"Book your stay",
+en:{jbtn:"Ask Gully",jsub:"AI assistant of Zeedijk 44",jgreet:"Squawk! I'm Gully, the AI assistant of Zeedijk 44. Ask me anything about the penthouse, the area or your stay.",jph:"Ask your question…",jnote:"Gully is an AI and can make mistakes. To be sure: book direct via WhatsApp.",jerr:"Oops, I'm taking a quick nap. Try again later or use the Book direct button.",jhint:["How many people can sleep?","What is there to do in De Panne?","Is parking possible?"],k_gal:"Photos",h_gal:"Take a look inside",gcap:["Living room and terrace","Kitchen and hallway","Hallway and terrace door","Beach seen from the penthouse","Bedroom with fold-away bed"],cq:"Quick check that you are human",ccancel:"Cancel",cgo:"Open WhatsApp",cerr:"Wrong, try again",dbtn:"Book direct · cheaper",perk:"Booking directly with us is cheaper than via Airbnb or Booking.com, with exactly the same service and care.",wam:"Hello! I would like to book Zeedijk 44 directly",eyebrow:"By the sea",h1:"Wake up to the sea",sub:"Renovated 9th-floor penthouse with a frontal sea view and two sun terraces.",in:"Arrival",out:"Departure",cta:"Book your stay",
 k_space:"The penthouse",h_space:"Spacious, bright and right on the waves",cap:"Living room with sea view",m2:"~40 m² inside + 35 m² of terraces",t1h:"Sea at the front",space1:"Open views of the waves from your kitchen, sofa and terrace. Stylishly renovated (2019), playful colours, luxurious finish.",t2h:"Dunes at the back",space2:"The dune side overlooks the Houtsaeger dunes and Calmeynbos forest. Terraces since 2023, a fold-away Auping bed and home automation.",
 k_am:"Everything on board",h_am:"Amenities",am:["Frontal sea view","2 sun terraces","Lift","Free Wi-Fi","Fully equipped kitchen","Nespresso","Washer & dryer","Netflix","Workspace","Hypoallergenic","Free street parking","Private parking on request","Cot on request"],
 k_loc:"Location",h_loc:"On the promenade, at Belgium's widest beach",loc:"Restaurants, cafés and ice-cream parlours on your doorstep, the centre of De Panne a short walk away. Hike the Westhoek nature reserve (2.3 km) or visit Plopsaland and the Paul Delvaux Museum.",map:"Open in Maps",
 rev:["“Perfect location with fantastic views.”","“Top Lage, großartiger Ausblick aufs Meer!”","13-year Superhost","Location 10 / 10","Hospitality & view","93% five stars"],
 k_rules:"For a lovely stay",h_rules:"How to enjoy it most",rules:[["clock","Welcome from 4 PM"],["box-arrow-right","Check-out by 10 AM"],["wind","Smoke-free and fresh"],["flower1","Allergy-friendly, no pets"],["moon-stars","Peaceful nights, 10 PM – 7 AM"],["sunset","Terrace and sunsets"]],
 h_book:"Ready for the sea?",book:"Book via Airbnb or Booking.com, or send us a WhatsApp message.",lic:"Licence no."},
-fr:{jbtn:"Demander à Snoes",jsub:"Assistant IA de Zeedijk 44",jgreet:"Crii ! Je suis Snoes, l'assistant IA de Zeedijk 44. Pose-moi tes questions sur le penthouse, le quartier ou ton séjour.",jph:"Pose ta question…",jnote:"Snoes est une IA et peut se tromper. Pour être sûr : réserve en direct via WhatsApp.",jerr:"Oups, je fais une petite sieste. Réessaie plus tard ou utilise le bouton Réserver en direct.",jhint:["Combien de personnes peuvent dormir ?","Que faire à La Panne ?","Peut-on se garer ?"],k_gal:"Photos",h_gal:"Jetez un œil",gcap:["Salon et terrasse","Cuisine et couloir","Couloir et porte-terrasse","Plage vue du penthouse","Chambre avec lit escamotable"],cq:"Vérifions que vous êtes humain",ccancel:"Annuler",cgo:"Ouvrir WhatsApp",cerr:"Erreur, réessayez",dbtn:"Réserver en direct · moins cher",perk:"Réserver directement chez nous coûte moins cher que via Airbnb ou Booking.com, avec exactement le même service.",wam:"Bonjour ! Je souhaite réserver Zeedijk 44 en direct",eyebrow:"Au bord de la mer",h1:"Réveillez-vous face à la mer",sub:"Penthouse rénové au 9e étage avec vue frontale sur la mer et deux terrasses ensoleillées.",in:"Arrivée",out:"Départ",cta:"Réserver",
+fr:{jbtn:"Demander à Gully",jsub:"Assistant IA de Zeedijk 44",jgreet:"Crii ! Je suis Gully, l'assistant IA de Zeedijk 44. Pose-moi tes questions sur le penthouse, le quartier ou ton séjour.",jph:"Pose ta question…",jnote:"Gully est une IA et peut se tromper. Pour être sûr : réserve en direct via WhatsApp.",jerr:"Oups, je fais une petite sieste. Réessaie plus tard ou utilise le bouton Réserver en direct.",jhint:["Combien de personnes peuvent dormir ?","Que faire à La Panne ?","Peut-on se garer ?"],k_gal:"Photos",h_gal:"Jetez un œil",gcap:["Salon et terrasse","Cuisine et couloir","Couloir et porte-terrasse","Plage vue du penthouse","Chambre avec lit escamotable"],cq:"Vérifions que vous êtes humain",ccancel:"Annuler",cgo:"Ouvrir WhatsApp",cerr:"Erreur, réessayez",dbtn:"Réserver en direct · moins cher",perk:"Réserver directement chez nous coûte moins cher que via Airbnb ou Booking.com, avec exactement le même service.",wam:"Bonjour ! Je souhaite réserver Zeedijk 44 en direct",eyebrow:"Au bord de la mer",h1:"Réveillez-vous face à la mer",sub:"Penthouse rénové au 9e étage avec vue frontale sur la mer et deux terrasses ensoleillées.",in:"Arrivée",out:"Départ",cta:"Réserver",
 k_space:"Le penthouse",h_space:"Spacieux, lumineux, face aux vagues",cap:"Salon avec vue mer",m2:"~40 m² intérieur + 35 m² de terrasses",t1h:"La mer devant",space1:"Vue dégagée sur les vagues depuis la cuisine, le canapé et la terrasse. Rénové avec style (2019), couleurs ludiques, finitions luxueuses.",t2h:"Les dunes derrière",space2:"Côté dunes : dunes du Houtsaeger et Calmeynbos. Terrasses depuis 2023, lit Auping escamotable et domotique.",
 k_am:"Tout à bord",h_am:"Équipements",am:["Vue frontale mer","2 terrasses","Ascenseur","Wifi gratuit","Cuisine équipée","Nespresso","Lave-linge & sèche-linge","Netflix","Espace de travail","Hypoallergénique","Parking gratuit dans la rue","Parking privé sur demande","Lit bébé sur demande"],
 k_loc:"Localisation",h_loc:"Sur la digue, face à la plus large plage de Belgique",loc:"Restaurants, cafés et glaciers au pied de l'immeuble, centre de La Panne à pied. Réserve du Westhoek (2,3 km), Plopsaland, musée Paul Delvaux.",map:"Ouvrir dans Maps",
 rev:["“Perfect location with fantastic views.”","“Top Lage, großartiger Ausblick aufs Meer!”","Superhost depuis 13 ans","Emplacement 10 / 10","Accueil & vue","93 % cinq étoiles"],
 k_rules:"Pour un séjour agréable",h_rules:"Pour en profiter pleinement",rules:[["clock","Bienvenue dès 16h00"],["box-arrow-right","Départ avant 10h00"],["wind","Non-fumeur, air frais"],["flower1","Anti-allergie, sans animaux"],["moon-stars","Nuits calmes, 22h00 – 07h00"],["sunset","Terrasse et couchers de soleil"]],
 h_book:"Prêt pour la mer ?",book:"Réservez via Airbnb ou Booking.com, ou écrivez-nous sur WhatsApp.",lic:"N° de licence"},
-de:{jbtn:"Snoes fragen",jsub:"KI-Assistent von Zeedijk 44",jgreet:"Kriiih! Ich bin Snoes, der KI-Assistent von Zeedijk 44. Frag mich alles zum Penthouse, zur Umgebung oder zu deinem Aufenthalt.",jph:"Deine Frage…",jnote:"Snoes ist eine KI und kann Fehler machen. Sicher geht's direkt: per WhatsApp buchen.",jerr:"Hoppla, ich mache gerade ein Nickerchen. Versuch es später oder nutze den Direkt-buchen-Button.",jhint:["Wie viele Personen können schlafen?","Was kann man in De Panne unternehmen?","Kann man parken?"],k_gal:"Fotos",h_gal:"Ein Blick hinein",gcap:["Wohnzimmer und Terrasse","Küche und Flur","Flur und Terrassentür","Strand vom Penthouse aus","Schlafzimmer mit Klappbett"],cq:"Kurzer Check, dass Sie ein Mensch sind",ccancel:"Abbrechen",cgo:"WhatsApp öffnen",cerr:"Falsch, bitte erneut",dbtn:"Direkt buchen · günstiger",perk:"Direkt bei uns zu buchen ist günstiger als über Airbnb oder Booking.com, mit genau demselben Service.",wam:"Hallo! Ich möchte Zeedijk 44 direkt buchen",eyebrow:"Am Meer",h1:"Aufwachen mit Meerblick",sub:"Renoviertes Penthouse im 9. Stock mit direktem Meerblick und zwei Sonnenterrassen.",in:"Anreise",out:"Abreise",cta:"Jetzt buchen",
+de:{jbtn:"Gully fragen",jsub:"KI-Assistent von Zeedijk 44",jgreet:"Kriiih! Ich bin Gully, der KI-Assistent von Zeedijk 44. Frag mich alles zum Penthouse, zur Umgebung oder zu deinem Aufenthalt.",jph:"Deine Frage…",jnote:"Gully ist eine KI und kann Fehler machen. Sicher geht's direkt: per WhatsApp buchen.",jerr:"Hoppla, ich mache gerade ein Nickerchen. Versuch es später oder nutze den Direkt-buchen-Button.",jhint:["Wie viele Personen können schlafen?","Was kann man in De Panne unternehmen?","Kann man parken?"],k_gal:"Fotos",h_gal:"Ein Blick hinein",gcap:["Wohnzimmer und Terrasse","Küche und Flur","Flur und Terrassentür","Strand vom Penthouse aus","Schlafzimmer mit Klappbett"],cq:"Kurzer Check, dass Sie ein Mensch sind",ccancel:"Abbrechen",cgo:"WhatsApp öffnen",cerr:"Falsch, bitte erneut",dbtn:"Direkt buchen · günstiger",perk:"Direkt bei uns zu buchen ist günstiger als über Airbnb oder Booking.com, mit genau demselben Service.",wam:"Hallo! Ich möchte Zeedijk 44 direkt buchen",eyebrow:"Am Meer",h1:"Aufwachen mit Meerblick",sub:"Renoviertes Penthouse im 9. Stock mit direktem Meerblick und zwei Sonnenterrassen.",in:"Anreise",out:"Abreise",cta:"Jetzt buchen",
 k_space:"Das Penthouse",h_space:"Weit, hell und direkt an den Wellen",cap:"Wohnzimmer mit Meerblick",m2:"~40 m² innen + 35 m² Terrassen",t1h:"Meer vorne",space1:"Freier Blick auf die Wellen von Küche, Sofa und Terrasse. Stilvoll renoviert (2019), verspielte Farben, edle Ausstattung.",t2h:"Dünen hinten",space2:"Auf der Dünenseite: Houtsaeger-Dünen und Calmeynbos. Terrassen seit 2023, klappbares Auping-Bett, Hausautomation.",
 k_am:"Alles an Bord",h_am:"Ausstattung",am:["Direkter Meerblick","2 Sonnenterrassen","Aufzug","Gratis-WLAN","Voll ausgestattete Küche","Nespresso","Waschmaschine & Trockner","Netflix","Arbeitsplatz","Allergikerfreundlich","Gratis Parken an der Straße","Privatparkplatz auf Anfrage","Babybett auf Anfrage"],
 k_loc:"Lage",h_loc:"An der Promenade, am breitesten Strand Belgiens",loc:"Restaurants, Cafés und Eisdielen vor der Tür, das Zentrum von De Panne zu Fuß erreichbar. Naturschutzgebiet Westhoek (2,3 km), Plopsaland, Paul-Delvaux-Museum.",map:"In Maps öffnen",
@@ -347,7 +347,7 @@ $('gal').onclick=e=>{const b=e.target.closest('button');if(b){showG(+b.dataset.n
 document.querySelector('#lightbox .pv').onclick=()=>showG(gi-1);document.querySelector('#lightbox .nx').onclick=()=>showG(gi+1);document.querySelector('#lightbox .cl').onclick=()=>$('lightbox').close();
 $('lightbox').onclick=e=>{if(e.target===$('lightbox'))$('lightbox').close()};
 $('lightbox').onkeydown=e=>{if(e.key==='ArrowLeft')showG(gi-1);if(e.key==='ArrowRight')showG(gi+1)};
-// Snoes chat
+// Gully chat
 const jm=$('jm'),jp=$('jp'),chat=[];
 function bub(cls,text){
   const d=document.createElement('div');d.className='m '+cls;
@@ -375,7 +375,7 @@ function openJ(){
   if(!jm.children.length){const t=T[document.documentElement.lang];bub('b',t.jgreet);chips(t.jhint)}
   $('ji').focus();
 }
-fetch('fotos/snoes.svg').then(r=>r.ok?r.text():Promise.reject()).then(x=>document.querySelectorAll('.av').forEach(a=>a.innerHTML=x)).catch(()=>{}); // animated parts; falls back to the still image
+fetch('fotos/gully.svg').then(r=>r.ok?r.text():Promise.reject()).then(x=>document.querySelectorAll('.av').forEach(a=>a.innerHTML=x)).catch(()=>{}); // animated parts; falls back to the still image
 $('jb').onclick=openJ;$('jx').onclick=()=>{jp.classList.remove('on');$('jb').style.display=''};
 $('jf').onsubmit=e=>{e.preventDefault();const v=$('ji').value.trim();if(v){$('ji').value='';ask2(v)}};
 let l='nl';try{l=localStorage.lang||(T[navigator.language.slice(0,2)]?navigator.language.slice(0,2):'nl')}catch(e){}
