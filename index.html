@@ -130,14 +130,35 @@ dialog input:focus{outline:0;border-color:var(--wave)}
 /* Snoes chat */
 #jb{position:fixed;right:1rem;bottom:1rem;z-index:35;display:flex;align-items:center;gap:.55rem;border:0;border-radius:99px;padding:.45rem 1.1rem .45rem .45rem;background:var(--gold);color:var(--ink);font:700 .9rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(8,58,82,.35);transition:transform .2s}
 #jb:hover{transform:translateY(-2px)}
-.av{width:42px;height:42px;border-radius:50%;background:#fff;overflow:hidden;flex:none;display:block;animation:bob 3.2s ease-in-out infinite}
+.av{width:42px;height:42px;border-radius:50%;background:#fff;overflow:hidden;flex:none;display:block}
+.av svg{width:100%;height:100%;display:block;transform:scale(1.28)}
+.snoes *{transform-box:fill-box}
+.snoes .head{transform-origin:50% 100%;animation:sHead 2.6s ease-in-out infinite}
+@keyframes sHead{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.snoes .earL{transform-origin:75% 85%;animation:sEarL 3.6s ease-in-out infinite}
+.snoes .earR{transform-origin:25% 85%;animation:sEarR 3.6s ease-in-out .5s infinite}
+@keyframes sEarL{0%,78%,100%{transform:rotate(0)}86%{transform:rotate(-10deg)}93%{transform:rotate(4deg)}}
+@keyframes sEarR{0%,78%,100%{transform:rotate(0)}86%{transform:rotate(10deg)}93%{transform:rotate(-4deg)}}
+.snoes .eyes{transform-origin:50% 70%;animation:sBlink 4.5s infinite}
+@keyframes sBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+.snoes .mouth{transform-origin:50% 0}
+.talk .snoes .mouth{animation:sTalk .3s ease-in-out infinite alternate}
+@keyframes sTalk{from{transform:scaleY(1)}to{transform:scaleY(.4)}}
+.snoes .armL{transform-origin:75% 90%;animation:sWaveL 6s ease-in-out infinite}
+.snoes .armR{transform-origin:25% 90%;animation:sWaveR 6s ease-in-out .4s infinite}
+@keyframes sWaveL{0%,68%,100%{transform:rotate(0)}74%{transform:rotate(-18deg)}80%{transform:rotate(6deg)}86%{transform:rotate(-16deg)}92%{transform:rotate(0)}}
+@keyframes sWaveR{0%,68%,100%{transform:rotate(0)}74%{transform:rotate(18deg)}80%{transform:rotate(-6deg)}86%{transform:rotate(16deg)}92%{transform:rotate(0)}}
+.snoes .sparks{animation:sSpark 2.2s ease-in-out infinite}
+@keyframes sSpark{0%,100%{opacity:1}50%{opacity:.35}}
+.talk .snoes .armL,.talk .snoes .armR{animation-duration:1.6s}
+@media(prefers-reduced-motion:reduce){.snoes *{animation:none!important}}
 .av img{width:100%;height:100%;object-fit:contain;transform:scale(1.28);display:block}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-3px) rotate(-3deg)}55%{transform:translateY(-3px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.av{animation:none}}
 #jp{position:fixed;right:1rem;bottom:1rem;z-index:50;width:min(94vw,390px);height:min(78vh,560px);display:none;flex-direction:column;background:var(--cream);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(8,58,82,.45)}
 #jp.on{display:flex}
 #jp header{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:var(--ink);color:#fff}
-#jp header .av{width:44px;height:44px}
+#jp header .av{width:56px;height:56px}
 #jp header b{display:block;font:700 1rem 'Bricolage Grotesque',sans-serif;line-height:1.1}
 #jp header small{opacity:.7;font-size:.72rem}
 #jp header button{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.2rem;cursor:pointer}
@@ -340,18 +361,19 @@ function chips(list){
 }
 async function ask2(text){
   const t=T[document.documentElement.lang];jm.querySelectorAll('.qr').forEach(e=>e.remove());
-  bub('u',text);chat.push({role:'user',text});const w=bub('b t','•••');
+  bub('u',text);chat.push({role:'user',text});const w=bub('b t','•••');jp.classList.add('talk');$('jb').classList.add('talk');
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({locale:document.documentElement.lang,messages:chat.slice(-11)})});
-    if(!r.ok)throw 0;const j=await r.json();w.remove();
+    if(!r.ok)throw 0;const j=await r.json();w.remove();jp.classList.remove('talk');$('jb').classList.remove('talk');
     bub('b',j.reply||t.jerr);chat.push({role:'assistant',text:j.reply||'...'});chips(j.choices||[]);
-  }catch(e){w.remove();bub('b',t.jerr);chat.pop()}
+  }catch(e){w.remove();jp.classList.remove('talk');$('jb').classList.remove('talk');bub('b',t.jerr);chat.pop()}
 }
 function openJ(){
   jp.classList.add('on');$('jb').style.display='none';
   if(!jm.children.length){const t=T[document.documentElement.lang];bub('b',t.jgreet);chips(t.jhint)}
   $('ji').focus();
 }
+fetch('fotos/snoes.svg').then(r=>r.ok?r.text():Promise.reject()).then(x=>document.querySelectorAll('.av').forEach(a=>a.innerHTML=x)).catch(()=>{}); // animated parts; falls back to the still image
 $('jb').onclick=openJ;$('jx').onclick=()=>{jp.classList.remove('on');$('jb').style.display=''};
 $('jf').onsubmit=e=>{e.preventDefault();const v=$('ji').value.trim();if(v){$('ji').value='';ask2(v)}};
 let l='nl';try{l=localStorage.lang||(T[navigator.language.slice(0,2)]?navigator.language.slice(0,2):'nl')}catch(e){}
