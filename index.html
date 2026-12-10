@@ -234,6 +234,7 @@ body{padding-bottom:5rem}
 <label><span data-t="in">Aankomst</span><button type="button" class="dv" id="cid"></button><input type="hidden" id="ci"/></label>
 <label><span data-t="out">Vertrek</span><button type="button" class="dv" id="cod"></button><input type="hidden" id="co"/></label>
 <div id="cal" hidden></div>
+<p id="tot" style="display:none;grid-column:1/-1;margin:0;padding:.2rem .9rem;font-weight:700;font-size:.92rem;color:var(--ink)"></p>
 <p id="busy" role="alert" style="display:none;grid-column:1/-1;margin:0;color:#b4231a;font-weight:600;font-size:.9rem"></p>
 <div class="go"><button type="button" class="btn gold" id="wa" data-t="dbtn">Direct boeken · goedkoper</button><a class="btn air" id="la" target="_blank" rel="noopener">Airbnb</a><a class="btn bk" id="lb" target="_blank" rel="noopener">Booking.com</a></div>
 </form>
@@ -347,7 +348,10 @@ k_rules:"Für einen schönen Aufenthalt",h_rules:"So genießt du am meisten",rul
 h_book:"Bereit fürs Meer?",book:"Buchen Sie über Airbnb oder Booking.com, oder schreiben Sie uns per WhatsApp.",lic:"Lizenznr."}
 };
 const $=id=>document.getElementById(id);
-let BUSY=[];
+let BUSY=[],PR=null;
+fetch('prices.json').then(r=>r.json()).then(j=>{PR=j;links()}).catch(()=>{});
+const TT={nl:['nachten','nacht','schoonmaak','totaal','indicatief, de definitieve prijs zie je bij het boeken'],en:['nights','night','cleaning','total','indicative, the final price is shown when booking'],fr:['nuits','nuit','ménage','total','indicatif, le prix final s’affiche à la réservation'],de:['Nächte','Nacht','Reinigung','Gesamt','unverbindlich, den endgültigen Preis sehen Sie bei der Buchung']};
+function total(a,b){if(!PR||!a||!b||b<=a)return'';let s=0,n=0;for(let d=a;d<b;d=addD(d,1),n++){const i=Math.round((new Date(d)-new Date(PR.start))/864e5),p=PR.p[i];if(!(p>0))return'';s+=p}const t=TT[document.documentElement.lang];return `${n} ${n>1?t[0]:t[1]}: € ${s} + € ${PR.clean} ${t[2]} = € ${s+PR.clean} ${t[3]} (${t[4]})`}
 const BM={nl:'Deze data zijn niet meer vrij. Kies andere data.',en:'These dates are no longer available. Please pick other dates.',fr:"Ces dates ne sont plus disponibles. Choisissez d'autres dates.",de:'Diese Daten sind nicht mehr frei. Bitte andere Daten wählen.'};
 fetch('/api/availability').then(r=>r.json()).then(j=>{setBusy(j.ranges||[]);links()}).catch(()=>{});
 function links(){
@@ -355,7 +359,7 @@ function links(){
   const clash=a&&BUSY.some(([s,e])=>a<e&&(b?b>s:a>=s));
   $('busy').style.display=clash?'block':'none';$('busy').textContent=BM[document.documentElement.lang];
   if(clash)b='';
-  const ok=a&&b&&b>a;dispCal();
+  const ok=a&&b&&b>a;dispCal();{const m=total(a,b);$('tot').textContent=m;$('tot').style.display=m?'block':'none'}
   $('co').min=a||'';
   const air='https://www.airbnb.be/rooms/11015497'+(ok?`?check_in=${a}&check_out=${b}&adults=2`:''),
         bk='https://www.booking.com/hotel/be/zeedijk44.html'+(ok?`?checkin=${a}&checkout=${b}&group_adults=2&no_rooms=1`:'');
