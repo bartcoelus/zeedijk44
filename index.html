@@ -218,6 +218,7 @@ body{padding-bottom:5rem}
 <form class="widget" onsubmit="return false">
 <label><span data-t="in"></span><input type="date" id="ci"/></label>
 <label><span data-t="out"></span><input type="date" id="co"/></label>
+<p id="busy" role="alert" style="display:none;grid-column:1/-1;margin:0;color:#b4231a;font-weight:600;font-size:.9rem"></p>
 <div class="go"><button type="button" class="btn gold" id="wa" data-t="dbtn"></button><a class="btn air" id="la" target="_blank" rel="noopener">Airbnb</a><a class="btn bk" id="lb" target="_blank" rel="noopener">Booking.com</a></div>
 </form>
 </div></header>
@@ -329,8 +330,15 @@ k_rules:"Für einen schönen Aufenthalt",h_rules:"So genießt du am meisten",rul
 h_book:"Bereit fürs Meer?",book:"Buchen Sie über Airbnb oder Booking.com, oder schreiben Sie uns per WhatsApp.",lic:"Lizenznr."}
 };
 const $=id=>document.getElementById(id);
+let BUSY=[];
+const BM={nl:'Deze data zijn niet meer vrij. Kies andere data.',en:'These dates are no longer available. Please pick other dates.',fr:"Ces dates ne sont plus disponibles. Choisissez d'autres dates.",de:'Diese Daten sind nicht mehr frei. Bitte andere Daten wählen.'};
+fetch('/api/availability').then(r=>r.json()).then(j=>{BUSY=j.ranges||[];links()}).catch(()=>{});
 function links(){
-  const a=$('ci').value,b=$('co').value,ok=a&&b&&b>a;
+  const a=$('ci').value;let b=$('co').value;
+  const clash=a&&BUSY.some(([s,e])=>a<e&&(b?b>s:a>=s));
+  $('busy').style.display=clash?'block':'none';$('busy').textContent=BM[document.documentElement.lang];
+  if(clash)b='';
+  const ok=a&&b&&b>a;
   $('co').min=a||'';
   const air='https://www.airbnb.be/rooms/11015497'+(ok?`?check_in=${a}&check_out=${b}&adults=2`:''),
         bk='https://www.booking.com/hotel/be/zeedijk44.html'+(ok?`?checkin=${a}&checkout=${b}&group_adults=2&no_rooms=1`:'');
