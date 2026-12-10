@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welkom bij Zeedijk 44 · De Panne</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --sand: #f5f0e8;
+      --ocean: #2c5f7a;
+      --wave: #4a8fa8;
+      --cream: #fffdf9;
+      --text: #2a2520;
+      --muted: #7a706a;
+      --border: #e0d8ce;
+      --gold: #c8a96e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Lato', sans-serif; background: var(--sand); color: var(--text); min-height: 100vh; }
+
+    .lang-bar {
+      background: var(--ocean);
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.4rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.6);
+      border-radius: 6px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.75rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .lang-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .lang-btn:hover:not(.active) { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+    .hero {
+      background: linear-gradient(160deg, var(--ocean) 0%, var(--wave) 100%);
+      color: white;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      opacity: 0.55;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 3.5rem;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 50px;
+      background: var(--sand);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+    .hero-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.7rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 700; line-height: 1.15; margin-bottom: 0.5rem; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+    .hero-sub { font-size: 0.9rem; font-weight: 300; opacity: 0.85; margin-bottom: 1.25rem; text-shadow: 0 1px 6px rgba(0,0,0,0.3); }
+    .address-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      padding: 0.38rem 1rem;
+      font-size: 0.84rem;
+      font-weight: 400;
+      backdrop-filter: blur(4px);
+    }
+
+    .content { max-width: 560px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+    .card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 10px rgba(44,95,122,0.07);
+    }
+    .card-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem; }
+    .card-icon {
+      width: 40px; height: 40px;
+      background: var(--sand);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      color: var(--ocean);
+      flex-shrink: 0;
+    }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 500; color: var(--ocean); }
+
+    .photo-wrap { border-radius: 14px; overflow: hidden; margin-bottom: 1rem; border: 1px solid var(--border); }
+    .photo-wrap img { width: 100%; display: block; object-fit: cover; max-height: 220px; }
+    .photo-caption { font-size: 0.75rem; color: var(--muted); text-align: center; padding: 0.4rem 0.75rem; background: var(--sand); border-top: 1px solid var(--border); }
+
+    .step { display: flex; gap: 0.9rem; margin-bottom: 0.9rem; align-items: flex-start; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { width: 26px; height: 26px; background: var(--ocean); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+    .step-text { font-size: 0.9rem; line-height: 1.65; color: #3a3530; }
+
+    .code-box {
+      background: linear-gradient(135deg, var(--ocean), var(--wave));
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      margin-bottom: 0.85rem;
+    }
+    .code-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.55; margin-bottom: 0.2rem; }
+    .code-value { font-size: 2.6rem; font-weight: 700; letter-spacing: 10px; color: #fde68a; line-height: 1; font-family: 'Playfair Display', serif; }
+    .code-icon { font-size: 2rem; opacity: 0.3; }
+
+    .wifi-box {
+      background: #f0f7fb;
+      border: 1px solid #c5dfe8;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+    .wifi-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+    .wifi-value { font-size: 1.05rem; font-weight: 700; color: var(--ocean); word-break: break-all; }
+    .wifi-password { font-size: 1rem; font-weight: 700; color: #1e506a; letter-spacing: 1.5px; word-break: break-all; }
+
+    .times-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .time-box {
+      background: var(--sand);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .time-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+    .time-icon { font-size: 1.4rem; color: var(--ocean); margin-bottom: 0.3rem; }
+    .time-value { font-size: 1.5rem; font-weight: 700; color: var(--ocean); font-family: 'Playfair Display', serif; }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #f0f9f0;
+      border: 1px solid #b8ddb8;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+    }
+    .contact-icon { font-size: 1.8rem; color: #2e7d32; flex-shrink: 0; }
+    .contact-number { font-size: 1.2rem; font-weight: 700; color: #1b5e20; letter-spacing: 0.5px; }
+    .contact-label { font-size: 0.78rem; color: #4caf50; font-weight: 600; }
+
+    .btn-map {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--ocean); color: #fff; border-radius: 12px;
+      padding: 0.65rem 1.3rem; font-size: 0.88rem; font-weight: 700;
+      text-decoration: none; font-family: 'Lato', sans-serif;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-map:hover { background: var(--wave); color: #fff; transform: translateY(-1px); }
+
+    .tip {
+      background: #eef6fa; border-left: 3px solid var(--wave);
+      border-radius: 0 10px 10px 0; padding: 0.8rem 1rem;
+      font-size: 0.85rem; color: #1e506a; margin-top: 0.85rem;
+      display: flex; gap: 0.5rem; align-items: flex-start;
+    }
+    .tip i { margin-top: 1px; flex-shrink: 0; }
+
+    .text-sm { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.75rem; }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, #f9f3e8, #fdf8f0);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .welcome-banner .welcome-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .welcome-banner h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ocean); margin-bottom: 0.35rem; }
+    .welcome-banner p { font-size: 0.88rem; color: var(--muted); }
+
+    [data-lang] { display: none; }
+    [data-lang].active { display: block; }
+    span[data-lang] { display: none; }
+    span[data-lang].active { display: inline; }
+
+    footer { text-align: center; padding: 1rem 1rem 2.5rem; font-size: 0.78rem; color: var(--muted); }
+    footer strong { color: var(--ocean); }
+    dialog{border:0;border-radius:20px;padding:1.5rem;width:min(92vw,360px);margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.4);background:var(--cream);color:var(--text)}
+    dialog::backdrop{background:rgba(20,50,66,.6)}
+    dialog h3{font-family:'Playfair Display',serif;color:var(--ocean);font-size:1.15rem;margin-bottom:.6rem}
+    dialog .q{font:700 1.8rem 'Playfair Display',serif;margin-bottom:.5rem}
+    dialog input{width:100%;font:700 1.1rem Lato,sans-serif;padding:.7rem 1rem;border:2px solid var(--border);border-radius:12px}
+    .err{color:#c0392b;font-size:.82rem;min-height:1.3rem;margin:.35rem 0}
+    .row2{display:flex;gap:.5rem}
+    .row2 button{flex:1;font:700 .9rem Lato,sans-serif;padding:.7rem;border-radius:12px;border:2px solid var(--ocean);cursor:pointer;background:transparent;color:var(--ocean)}
+    .row2 button:last-child{background:var(--ocean);color:#fff}
+  </style>
+</head>
+<body>
+
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('nl')">NL</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+  </div>
+
+  <div class="hero">
+    <img class="hero-img" src="Zeedijkview.avif" alt="Zeedijk 44 · De Panne"/>
+    <div class="hero-overlay">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">
+          <span data-lang="nl" class="active">Aankomstgids</span>
+          <span data-lang="fr">Guide d'arrivée</span>
+          <span data-lang="en">Arrival Guide</span>
+          <span data-lang="de">Ankunftsguide</span>
+        </div>
+        <div data-lang="nl" class="active"><h1>Welkom bij Zeedijk 44</h1><p class="hero-sub">Alles wat u nodig hebt voor een vlotte aankomst in De Panne.</p></div>
+        <div data-lang="fr"><h1>Bienvenue au Zeedijk 44</h1><p class="hero-sub">Tout ce qu'il vous faut pour une arrivée sereine à La Panne.</p></div>
+        <div data-lang="en"><h1>Welcome to Zeedijk 44</h1><p class="hero-sub">Everything you need for a smooth arrival in De Panne.</p></div>
+        <div data-lang="de"><h1>Willkommen im Zeedijk 44</h1><p class="hero-sub">Alles, was Sie für eine entspannte Ankunft in De Panne brauchen.</p></div>
+        <div class="address-pill"><i class="bi bi-geo-alt-fill"></i> Zeedijk 44 · De Panne</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Welkomstbanner -->
+    <div class="welcome-banner">
+      <div class="welcome-icon">🌊</div>
+      <div data-lang="nl" class="active"><h2>Fijn dat u er bent!</h2><p>Geniet van uw verblijf met zeezicht in <strong>De Panne</strong>.</p></div>
+      <div data-lang="fr"><h2>Bienvenue !</h2><p>Profitez de votre séjour avec vue sur mer à <strong>La Panne</strong>.</p></div>
+      <div data-lang="en"><h2>Good to have you here!</h2><p>Enjoy your stay with sea views in <strong>De Panne</strong>.</p></div>
+      <div data-lang="de"><h2>Schön, dass Sie da sind!</h2><p>Genießen Sie Ihren Aufenthalt mit Meerblick in <strong>De Panne</strong>.</p></div>
+    </div>
+
+    <!-- Check-in/out -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon"><i class="bi bi-clock"></i></div>
+        <div class="card-title">
+          <span data-lang="nl" class="active">Aankomst & vertrek</span>
+          <span data-lang="fr">Arrivée & départ</span>
+          <span data-lang="en">Check-in & check-out</span>
+          <span data-lang="de">Anreise & Abreise</span>
+        </div>
+      </div>
+      <div class="times-grid">
+        <div class="time-box">
+          <div class="time-icon"><i class="bi bi-box-arrow-in-right"></i></div>
+          <div class="time-label">
+            <span data-lang="nl" class="active">Check-in</span>
+            <span data-lang="fr">Arrivée</span>
+            <span data-lang="en">Check-in</span>
+            <span data-lang="de">Anreise</span>
+          </div>
+          <div class="time-value">16:00</div>
+        </div>
+        <div class="time-box">
+          <div class="time-icon"><i class="bi bi-box-arrow-right"></i></div>
+          <div class="time-label">
+            <span data-lang="nl" class="active">Check-out</span>
+            <span data-lang="fr">Départ</span>
+            <span data-lang="en">Check-out</span>
+            <span data-lang="de">Abreise</span>
+          </div>
+          <div class="time-value">10:00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toegang -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon"><i class="bi bi-key"></i></div>
+        <div class="card-title">
+          <span data-lang="nl" class="active">Toegang & sleutel</span>
+          <span data-lang="fr">Accès & clé</span>
+          <span data-lang="en">Access & key</span>
+          <span data-lang="de">Zugang & Schlüssel</span>
+        </div>
+      </div>
+
+      <div class="photo-wrap">
+        <img src="Deur44.jpeg" alt="Ingang Zeedijk 44"/>
+        <div class="photo-caption">
+          <span data-lang="nl" class="active">Ingang Zeedijk 44</span>
+          <span data-lang="fr">Entrée Zeedijk 44</span>
+          <span data-lang="en">Entrance Zeedijk 44</span>
+          <span data-lang="de">Eingang Zeedijk 44</span>
+        </div>
+      </div>
+
+      <div data-lang="nl" class="active">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Ga naar de <strong>sleutelbox</strong> aan de voordeur. Er hangen 3 boxen — neem de <strong>witte</strong>.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Voer de code in en haal de sleutel op.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Neem de <strong>lift naar de 8ste verdieping</strong>.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Neem daarna <strong>1 trap omhoog</strong> naar de 9de verdieping.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-text">Open de deur van het appartement met de sleutel.</div>
+        </div>
+      </div>
+
+      <div data-lang="fr">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Allez à la <strong>boîte à clés</strong> à l'entrée. Il y en a 3 — prenez la <strong>blanche</strong>.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Entrez le code et récupérez la clé.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Prenez <strong>l'ascenseur jusqu'au 8e étage</strong>.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Montez ensuite <strong>1 étage à pied</strong> jusqu'au 9e.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-text">Ouvrez la porte de l'appartement avec la clé.</div>
+        </div>
+      </div>
+
+      <div data-lang="en">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Go to the <strong>key box</strong> at the entrance. There are 3 boxes — take the <strong>white</strong> one.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Enter the code and retrieve the key.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Take the <strong>lift to the 8th floor</strong>.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Then walk <strong>1 flight of stairs up</strong> to the 9th floor.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-text">Open the apartment door with the key.</div>
+        </div>
+      </div>
+
+      <div data-lang="de">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Gehen Sie zur <strong>Schlüsselbox</strong> am Eingang. Es hängen 3 Boxen — nehmen Sie die <strong>weiße</strong>.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Geben Sie den Code ein und entnehmen Sie den Schlüssel.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Nehmen Sie den <strong>Aufzug bis zum 8. Stockwerk</strong>.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Gehen Sie dann <strong>1 Treppe hoch</strong> zum 9. Stockwerk.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-text">Öffnen Sie die Wohnungstür mit dem Schlüssel.</div>
+        </div>
+      </div>
+
+      <div class="code-box" style="margin-top:1.1rem;">
+        <div>
+          <div class="code-label">
+            <span data-lang="nl" class="active">Code sleutelbox</span>
+            <span data-lang="fr">Code boîte à clés</span>
+            <span data-lang="en">Key box code</span>
+            <span data-lang="de">Code Schlüsselbox</span>
+          </div>
+          <div class="code-value">2605</div>
+        </div>
+        <i class="bi bi-lock code-icon"></i>
+      </div>
+
+      <div class="tip">
+        <i class="bi bi-info-circle-fill"></i>
+        <span>
+          <span data-lang="nl" class="active">Vergeet niet de sleutel terug in de <strong>witte box</strong> te hangen bij vertrek.</span>
+          <span data-lang="fr">N'oubliez pas de remettre la clé dans la <strong>boîte blanche</strong> au départ.</span>
+          <span data-lang="en">Please return the key to the <strong>white box</strong> upon departure.</span>
+          <span data-lang="de">Bitte legen Sie den Schlüssel beim Abreisen in die <strong>weiße Box</strong> zurück.</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- WiFi -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon"><i class="bi bi-wifi"></i></div>
+        <div class="card-title">
+          <span data-lang="nl" class="active">Wifi</span>
+          <span data-lang="fr">Wifi</span>
+          <span data-lang="en">Wi-Fi</span>
+          <span data-lang="de">WLAN</span>
+        </div>
+      </div>
+      <div class="wifi-box">
+        <div class="wifi-label">
+          <span data-lang="nl" class="active">Netwerknaam</span>
+          <span data-lang="fr">Nom du réseau</span>
+          <span data-lang="en">Network name</span>
+          <span data-lang="de">Netzwerkname</span>
+        </div>
+        <div class="wifi-value">WiFi-2.4-A939</div>
+      </div>
+      <div class="wifi-box">
+        <div class="wifi-label">
+          <span data-lang="nl" class="active">Wachtwoord</span>
+          <span data-lang="fr">Mot de passe</span>
+          <span data-lang="en">Password</span>
+          <span data-lang="de">Passwort</span>
+        </div>
+        <div class="wifi-password">2A2B69F8AF</div>
+      </div>
+    </div>
+
+    <!-- Parking -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon"><i class="bi bi-p-circle"></i></div>
+        <div class="card-title">
+          <span data-lang="nl" class="active">Parkeren</span>
+          <span data-lang="fr">Parking</span>
+          <span data-lang="en">Parking</span>
+          <span data-lang="de">Parken</span>
+        </div>
+      </div>
+      <div data-lang="nl" class="active">
+        <p class="text-sm">Privé parking is mogelijk <strong>op aanvraag</strong>. Neem contact op via WhatsApp voor meer info en beschikbaarheid.</p>
+      </div>
+      <div data-lang="fr">
+        <p class="text-sm">Un parking privé est disponible <strong>sur demande</strong>. Contactez-nous via WhatsApp pour plus d'informations et la disponibilité.</p>
+      </div>
+      <div data-lang="en">
+        <p class="text-sm">Private parking is available <strong>on request</strong>. Contact us via WhatsApp for more information and availability.</p>
+      </div>
+      <div data-lang="de">
+        <p class="text-sm">Privatparkplatz ist <strong>auf Anfrage</strong> verfügbar. Kontaktieren Sie uns per WhatsApp für weitere Informationen und Verfügbarkeit.</p>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon"><i class="bi bi-chat-dots"></i></div>
+        <div class="card-title">
+          <span data-lang="nl" class="active">Contact</span>
+          <span data-lang="fr">Contact</span>
+          <span data-lang="en">Contact</span>
+          <span data-lang="de">Kontakt</span>
+        </div>
+      </div>
+      <div data-lang="nl" class="active">
+        <p class="text-sm" style="margin-bottom:0.85rem;">Vragen of hulp nodig? Neem gerust contact op via WhatsApp.</p>
+      </div>
+      <div data-lang="fr">
+        <p class="text-sm" style="margin-bottom:0.85rem;">Des questions ou besoin d'aide ? Contactez-nous via WhatsApp.</p>
+      </div>
+      <div data-lang="en">
+        <p class="text-sm" style="margin-bottom:0.85rem;">Questions or need help? Feel free to reach out via WhatsApp.</p>
+      </div>
+      <div data-lang="de">
+        <p class="text-sm" style="margin-bottom:0.85rem;">Fragen oder brauchen Sie Hilfe? Kontaktieren Sie uns gerne per WhatsApp.</p>
+      </div>
+      <button type="button" class="contact-box" id="wabox" style="width:100%;text-align:left;font:inherit;cursor:pointer">
+        <i class="bi bi-whatsapp contact-icon"></i>
+        <div>
+          <div class="contact-number" id="wanum">•••• •• •• ••</div>
+          <div class="contact-label" id="walab">
+            <span data-lang="nl" class="active">Tik om het nummer te tonen</span>
+            <span data-lang="fr">Touchez pour afficher le numéro</span>
+            <span data-lang="en">Tap to show the number</span>
+            <span data-lang="de">Tippen, um die Nummer zu zeigen</span>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Locatie -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon"><i class="bi bi-geo-alt"></i></div>
+        <div class="card-title">
+          <span data-lang="nl" class="active">Locatie</span>
+          <span data-lang="fr">Localisation</span>
+          <span data-lang="en">Location</span>
+          <span data-lang="de">Lage</span>
+        </div>
+      </div>
+      <div data-lang="nl" class="active">
+        <p class="text-sm">Zeedijk 44, 8660 De Panne — direct aan het strand, 9de verdieping.</p>
+      </div>
+      <div data-lang="fr">
+        <p class="text-sm">Zeedijk 44, 8660 La Panne — directement sur la plage, 9e étage.</p>
+      </div>
+      <div data-lang="en">
+        <p class="text-sm">Zeedijk 44, 8660 De Panne — directly on the beach, 9th floor.</p>
+      </div>
+      <div data-lang="de">
+        <p class="text-sm">Zeedijk 44, 8660 De Panne — direkt am Strand, 9. Stockwerk.</p>
+      </div>
+      <div style="margin-top:0.75rem;">
+        <a class="btn-map" href="https://maps.google.com/?q=Zeedijk+44+De+Panne" target="_blank" rel="noopener">
+          <i class="bi bi-map"></i>
+          <span data-lang="nl" class="active">Open in Maps</span>
+          <span data-lang="fr">Ouvrir dans Maps</span>
+          <span data-lang="en">Open in Maps</span>
+          <span data-lang="de">In Maps öffnen</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <strong>Zeedijk 44</strong> · De Panne &nbsp;·&nbsp;
+    <span data-lang="nl" class="active">Fijn verblijf!</span>
+    <span data-lang="fr">Bon séjour !</span>
+    <span data-lang="en">Enjoy your stay!</span>
+    <span data-lang="de">Angenehmen Aufenthalt!</span>
+  </footer>
+
+  <dialog id="cap"><form method="dialog" id="cf">
+    <h3 id="cq"></h3><p id="cs" class="q"></p>
+    <input id="ca" inputmode="numeric" autocomplete="off" required aria-labelledby="cs"/>
+    <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"/>
+    <p id="ce" class="err" role="alert"></p>
+    <div class="row2"><button type="button" id="cx"></button><button id="cg"></button></div>
+  </form></dialog>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.toggle('active', el.dataset.lang === lang);
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+    }
+    const $=id=>document.getElementById(id);
+    const CT={nl:["Even checken of je geen robot bent","Annuleer","Toon nummer","Fout, probeer opnieuw"],fr:["Vérifions que vous êtes humain","Annuler","Afficher le numéro","Erreur, réessayez"],en:["Quick check that you are human","Cancel","Show number","Wrong, try again"],de:["Kurzer Check, dass Sie ein Mensch sind","Abbrechen","Nummer zeigen","Falsch, bitte erneut"]};
+    const curLang=()=>document.querySelector('.lang-btn.active').textContent.toLowerCase();
+    let cn;
+    function ask(){
+      const t=CT[curLang()],x=2+Math.random()*7|0,y=2+Math.random()*7|0;cn=x+y;
+      $('cq').textContent=t[0];$('cx').textContent=t[1];$('cg').textContent=t[2];
+      $('cs').textContent=x+' + '+y+' = ?';$('ca').value='';$('ce').textContent='';
+      $('cap').open||$('cap').showModal();$('ca').focus();
+    }
+    $('wabox').onclick=ask;
+    $('cx').onclick=()=>$('cap').close();
+    $('cf').onsubmit=e=>{
+      e.preventDefault();
+      if($('hp').value||+$('ca').value!==cn){const m=CT[curLang()][3];ask();$('ce').textContent=m;return}
+      $('cap').close();
+      // ponytail: number decoded client-side after a human check; deters scrapers, not targeted bots
+      const n=atob('MzI0NzI4MzAwNTQ='),a=document.createElement('a');
+      a.className='contact-box';a.href='https://wa.me/'+n;a.target='_blank';a.rel='noopener';
+      a.innerHTML=$('wabox').innerHTML;a.querySelector('.contact-number').textContent='+'+n.slice(0,2)+' '+n.slice(2,5)+' '+n.slice(5,7)+' '+n.slice(7,9)+' '+n.slice(9);
+      a.querySelector('.contact-label').textContent='WhatsApp';
+      a.style.textDecoration='none';$('wabox').replaceWith(a);
+    };
+  </script>
+</body>
+</html>

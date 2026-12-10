@@ -1,573 +1,304 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Welkom bij Zeedijk 44 · De Panne</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
-  <style>
-    :root {
-      --sand: #f5f0e8;
-      --ocean: #2c5f7a;
-      --wave: #4a8fa8;
-      --cream: #fffdf9;
-      --text: #2a2520;
-      --muted: #7a706a;
-      --border: #e0d8ce;
-      --gold: #c8a96e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Lato', sans-serif; background: var(--sand); color: var(--text); min-height: 100vh; }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#083a52"/>
+<title>Zeedijk 44 · Penthouse met zeezicht in De Panne</title>
+<meta name="description" content="Gerenoveerd penthouse op de 9de verdieping aan de zeedijk van De Panne: frontaal zeezicht en twee zonneterrassen."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--ink:#083a52;--ocean:#0e7aa3;--wave:#1c9fd0;--foam:#e4f4fb;--sand:#f8f5ec;--cream:#fffdf9;--gold:#f5c518;--text:#1d2a30;--muted:#62707a;--line:rgba(8,58,82,.12);--r:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--sand);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.big{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.03em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
 
-    .lang-bar {
-      background: var(--ocean);
-      padding: 0.55rem 1.25rem;
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.4rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .lang-btn {
-      background: transparent;
-      border: 1.5px solid rgba(255,255,255,0.3);
-      color: rgba(255,255,255,0.6);
-      border-radius: 6px;
-      padding: 0.25rem 0.7rem;
-      font-size: 0.75rem;
-      font-family: 'Lato', sans-serif;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: 1px;
-      transition: all 0.2s;
-    }
-    .lang-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; }
-    .lang-btn:hover:not(.active) { border-color: rgba(255,255,255,0.6); color: #fff; }
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:30;color:#fff;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(8,58,82,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;letter-spacing:-.02em}
+.langs{display:flex;gap:.2rem;background:rgba(255,255,255,.12);border-radius:99px;padding:3px}
+.langs button{background:none;border:0;color:rgba(255,255,255,.8);border-radius:99px;padding:.35rem .8rem;font:700 .74rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;min-height:32px}
+.langs button.on{background:#fff;color:var(--ink)}
 
-    .hero {
-      background: linear-gradient(160deg, var(--ocean) 0%, var(--wave) 100%);
-      color: white;
-      padding: 0;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
-    .hero-img {
-      width: 100%;
-      max-height: 300px;
-      object-fit: cover;
-      object-position: center 30%;
-      display: block;
-      opacity: 0.55;
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.5rem 3.5rem;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -1px; left: 0; right: 0;
-      height: 50px;
-      background: var(--sand);
-      clip-path: ellipse(55% 100% at 50% 100%);
-    }
-    .hero-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
-    .hero-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.7rem; }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 700; line-height: 1.15; margin-bottom: 0.5rem; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
-    .hero-sub { font-size: 0.9rem; font-weight: 300; opacity: 0.85; margin-bottom: 1.25rem; text-shadow: 0 1px 6px rgba(0,0,0,0.3); }
-    .address-pill {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 50px;
-      padding: 0.38rem 1rem;
-      font-size: 0.84rem;
-      font-weight: 400;
-      backdrop-filter: blur(4px);
-    }
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink)}
+.hero .bg{position:absolute;inset:0;background:url(fotos/airbnb-1.jpg) center 60%/cover;animation:zoom 22s ease-out both;transform-origin:60% 40%}
+@keyframes zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,58,82,.45) 0%,rgba(8,58,82,.05) 35%,rgba(8,58,82,.88) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:3rem;padding-top:7rem}
+.pill{display:inline-flex;gap:.5rem;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:.4rem 1rem;font-size:.8rem;font-weight:600;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.8rem,9vw,6.4rem);font-weight:800;max-width:11ch;margin-bottom:1.1rem;text-wrap:balance}
+.hero p.sub{max-width:520px;font-size:1.1rem;font-weight:300;opacity:.92;margin-bottom:2rem}
 
-    .content { max-width: 560px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+/* booking widget */
+.widget{display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch;background:rgba(255,255,255,.96);color:var(--text);border-radius:22px;padding:.6rem;max-width:760px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.widget label{flex:1 1 140px;display:flex;flex-direction:column;padding:.5rem .9rem;border-radius:14px;background:var(--sand);font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.widget input{border:0;background:none;font:600 1rem 'Plus Jakarta Sans',sans-serif;color:var(--text);outline:0;min-height:28px}
+.widget .go{display:flex;flex-wrap:wrap;gap:.5rem;flex:1 1 100%}.widget .go .gold{flex:1 1 100%}.widget .go .air,.widget .go .bk{flex:1 1 120px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;font:700 .92rem 'Plus Jakarta Sans',sans-serif;padding:.9rem 1.5rem;min-height:48px;border-radius:14px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;flex:1}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(8,58,82,.25)}
+.btn.air{background:#ff385c;border-color:#ff385c}
+.btn.bk{background:#003b95;border-color:#003b95}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+@media(min-width:760px){.widget .go{flex:1 1 auto}}
 
-    .card {
-      background: var(--cream);
-      border-radius: 20px;
-      padding: 1.5rem;
-      margin-bottom: 1rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 10px rgba(44,95,122,0.07);
-    }
-    .card-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem; }
-    .card-icon {
-      width: 40px; height: 40px;
-      background: var(--sand);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
-      color: var(--ocean);
-      flex-shrink: 0;
-    }
-    .card-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 500; color: var(--ocean); }
+/* sections */
+section{padding:6rem 0}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--wave);margin-bottom:.8rem}
+h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;color:var(--ink);margin-bottom:2.2rem;max-width:16ch;text-wrap:balance}
 
-    .photo-wrap { border-radius: 14px; overflow: hidden; margin-bottom: 1rem; border: 1px solid var(--border); }
-    .photo-wrap img { width: 100%; display: block; object-fit: cover; max-height: 220px; }
-    .photo-caption { font-size: 0.75rem; color: var(--muted); text-align: center; padding: 0.4rem 0.75rem; background: var(--sand); border-top: 1px solid var(--border); }
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.tile{border-radius:var(--r);padding:1.6rem;background:var(--cream);border:1px solid var(--line);position:relative;overflow:hidden}
+.tile h3{font-size:1.4rem;margin-bottom:.6rem;color:var(--ink)}
+.tile p{font-size:.95rem;color:var(--muted)}
+.t-img{padding:0;min-height:340px;grid-column:span 4;grid-row:span 2;background:url(zeedijkLiveing.avif) center/cover}
+.t-img span{position:absolute;left:1rem;bottom:1rem;background:rgba(8,58,82,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:99px;padding:.35rem .9rem;font-size:.78rem;font-weight:600}
+.t-rate{grid-column:span 2;background:var(--ink);color:#fff;border:0}
+.t-rate .big{font-size:4.2rem;font-weight:800;color:var(--gold)}
+.t-rate p{color:rgba(255,255,255,.75)}
+.t-num{grid-column:span 2;background:var(--foam)}
+.t-num .big{font-size:3.4rem;font-weight:800;color:var(--ocean)}
+.t-text{grid-column:span 3}
+.t-loc{background:linear-gradient(135deg,var(--ocean),var(--wave));color:#fff;border:0;grid-column:1/-1;padding:2.4rem}
+.t-loc h3,.t-loc p{color:#fff}.t-loc p{opacity:.9;margin:1rem 0 1.4rem;max-width:620px}
+.t-loc h3{font-size:clamp(1.6rem,4vw,2.6rem);max-width:20ch}
+.t-loc .kicker{color:var(--gold)}
+.t-loc .btn{flex:0 0 auto;display:inline-flex;background:#fff;color:var(--ink);border-color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{display:flex;gap:.5rem;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:.6rem 1.1rem;font-size:.9rem;font-weight:600;transition:transform .2s,background .2s}
+.chip:hover{transform:translateY(-3px);background:var(--foam)}
 
-    .step { display: flex; gap: 0.9rem; margin-bottom: 0.9rem; align-items: flex-start; }
-    .step:last-child { margin-bottom: 0; }
-    .step-num { width: 26px; height: 26px; background: var(--ocean); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
-    .step-text { font-size: 0.9rem; line-height: 1.65; color: #3a3530; }
+/* marquee */
+.mq{overflow:hidden;padding:1.2rem 0;background:var(--ink);color:#fff;white-space:nowrap}
+.mq div{display:inline-flex;gap:3rem;animation:mq 38s linear infinite;padding-left:3rem}
+.mq span{font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:500;letter-spacing:-.01em}
+.mq span::after{content:"★";color:var(--gold);margin-left:3rem}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-    .code-box {
-      background: linear-gradient(135deg, var(--ocean), var(--wave));
-      border-radius: 16px;
-      padding: 1.2rem 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #fff;
-      margin-bottom: 0.85rem;
-    }
-    .code-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.55; margin-bottom: 0.2rem; }
-    .code-value { font-size: 2.6rem; font-weight: 700; letter-spacing: 10px; color: #fde68a; line-height: 1; font-family: 'Playfair Display', serif; }
-    .code-icon { font-size: 2rem; opacity: 0.3; }
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem}
+.rules div{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:1.1rem;font-weight:600;font-size:.92rem}
+.rules i{display:block;font-size:1.4rem;color:var(--wave);margin-bottom:.5rem}
+.chip i{color:var(--wave);font-size:1.05rem}
+.pill i{font-size:.85rem}
 
-    .wifi-box {
-      background: #f0f7fb;
-      border: 1px solid #c5dfe8;
-      border-radius: 14px;
-      padding: 1rem 1.2rem;
-      margin-bottom: 0.75rem;
-    }
-    .wifi-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
-    .wifi-value { font-size: 1.05rem; font-weight: 700; color: var(--ocean); word-break: break-all; }
-    .wifi-password { font-size: 1rem; font-weight: 700; color: #1e506a; letter-spacing: 1.5px; word-break: break-all; }
+.book{background:var(--ink);color:#fff;text-align:center;border-radius:36px;padding:4.5rem 1.5rem;margin:0 1rem;position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-200px;background:radial-gradient(circle,rgba(28,159,208,.5),transparent 70%)}
+.book>*{position:relative}
+.book h2{color:#fff;margin:0 auto 1rem;max-width:12ch}
+.book p{max-width:480px;margin:0 auto 2rem;opacity:.85}
+.perk{display:inline-block;background:rgba(245,197,24,.16);border:1px solid var(--gold);color:var(--gold);border-radius:14px;padding:.8rem 1.2rem;font-weight:600;max-width:520px!important}
+.book .row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;max-width:560px;margin:0 auto}
+footer{padding:2.5rem 1rem 3rem;text-align:center;font-size:.8rem;color:var(--muted)}
 
-    .times-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .time-box {
-      background: var(--sand);
-      border-radius: 14px;
-      padding: 1rem;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-    .time-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
-    .time-icon { font-size: 1.4rem; color: var(--ocean); margin-bottom: 0.3rem; }
-    .time-value { font-size: 1.5rem; font-weight: 700; color: var(--ocean); font-family: 'Playfair Display', serif; }
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .bg,.mq div{animation:none}html{scroll-behavior:auto}}
 
-    .contact-box {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: #f0f9f0;
-      border: 1px solid #b8ddb8;
-      border-radius: 14px;
-      padding: 1rem 1.2rem;
-    }
-    .contact-icon { font-size: 1.8rem; color: #2e7d32; flex-shrink: 0; }
-    .contact-number { font-size: 1.2rem; font-weight: 700; color: #1b5e20; letter-spacing: 0.5px; }
-    .contact-label { font-size: 0.78rem; color: #4caf50; font-weight: 600; }
-
-    .btn-map {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--ocean); color: #fff; border-radius: 12px;
-      padding: 0.65rem 1.3rem; font-size: 0.88rem; font-weight: 700;
-      text-decoration: none; font-family: 'Lato', sans-serif;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-map:hover { background: var(--wave); color: #fff; transform: translateY(-1px); }
-
-    .tip {
-      background: #eef6fa; border-left: 3px solid var(--wave);
-      border-radius: 0 10px 10px 0; padding: 0.8rem 1rem;
-      font-size: 0.85rem; color: #1e506a; margin-top: 0.85rem;
-      display: flex; gap: 0.5rem; align-items: flex-start;
-    }
-    .tip i { margin-top: 1px; flex-shrink: 0; }
-
-    .text-sm { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.75rem; }
-
-    .welcome-banner {
-      background: linear-gradient(135deg, #f9f3e8, #fdf8f0);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1rem;
-      text-align: center;
-    }
-    .welcome-banner .welcome-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-    .welcome-banner h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ocean); margin-bottom: 0.35rem; }
-    .welcome-banner p { font-size: 0.88rem; color: var(--muted); }
-
-    [data-lang] { display: none; }
-    [data-lang].active { display: block; }
-    span[data-lang] { display: none; }
-    span[data-lang].active { display: inline; }
-
-    footer { text-align: center; padding: 1rem 1rem 2.5rem; font-size: 0.78rem; color: var(--muted); }
-    footer strong { color: var(--ocean); }
-  </style>
+dialog{border:0;border-radius:24px;padding:1.6rem;width:min(92vw,380px);margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.4);color:var(--text);background:var(--cream)}
+dialog::backdrop{background:rgba(8,58,82,.6);backdrop-filter:blur(4px)}
+dialog h3{font-size:1.3rem;color:var(--ink);margin-bottom:.8rem}
+dialog .q{font:800 2rem 'Bricolage Grotesque',sans-serif;margin-bottom:.6rem}
+dialog input{width:100%;font:600 1.1rem 'Plus Jakarta Sans',sans-serif;padding:.8rem 1rem;border:2px solid var(--line);border-radius:14px;background:#fff}
+dialog input:focus{outline:0;border-color:var(--wave)}
+.err{color:#c0392b;font-size:.85rem;min-height:1.3rem;margin:.4rem 0}
+.row2{display:flex;gap:.5rem}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:230px;gap:.8rem}
+.gal button{border:0;padding:0;border-radius:var(--r);overflow:hidden;cursor:zoom-in;position:relative;background:var(--foam)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gal button:hover img{transform:scale(1.06)}
+.gal .g1{grid-column:span 2;grid-row:span 2}.gal .g4{grid-column:span 2}
+#lightbox{width:min(96vw,1100px);max-height:94vh;padding:0;background:#000;border-radius:20px;overflow:hidden}
+#lightbox::backdrop{background:rgba(0,0,0,.85)}
+#lightbox img{display:block;width:100%;max-height:88vh;object-fit:contain}
+#lightbox p{color:#fff;text-align:center;padding:.6rem;font-size:.9rem}
+#lightbox .nb{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.4rem;cursor:pointer}
+#lightbox .pv{left:.8rem}#lightbox .nx{right:.8rem}#lightbox .cl{top:.8rem;right:.8rem;transform:none}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal .g1{grid-column:span 2}.gal .g4{grid-column:span 2}}
+.bar{display:none}
+@media(max-width:760px){
+section{padding:3.5rem 0}
+.hero .wrap{padding-bottom:1.5rem}
+.bento{grid-template-columns:1fr 1fr}
+.t-img{grid-column:span 2;grid-row:auto;min-height:260px}
+.t-rate,.t-num{grid-column:span 1;padding:1.2rem}
+.t-rate .big{font-size:2.8rem}.t-num .big{font-size:2.4rem}
+.t-text{grid-column:span 2}
+.t-loc{padding:1.6rem}
+.book{margin:0 .5rem;border-radius:28px;padding:3rem 1rem}
+body{padding-bottom:5rem}
+.bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(255,253,249,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s}
+.bar.show{transform:none}
+.bar .btn{width:100%}
+}
+</style>
 </head>
 <body>
 
-  <div class="lang-bar">
-    <button class="lang-btn active" onclick="setLang('nl')">NL</button>
-    <button class="lang-btn" onclick="setLang('fr')">FR</button>
-    <button class="lang-btn" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" onclick="setLang('de')">DE</button>
-  </div>
+<nav id="nav"><div class="wrap"><b>Zeedijk 44</b>
+<div class="langs"><button data-l="nl">NL</button><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="de">DE</button></div></div></nav>
 
-  <div class="hero">
-    <img class="hero-img" src="Zeedijkview.avif" alt="Zeedijk 44 · De Panne"/>
-    <div class="hero-overlay">
-      <div class="hero-inner">
-        <div class="hero-eyebrow">
-          <span data-lang="nl" class="active">Aankomstgids</span>
-          <span data-lang="fr">Guide d'arrivée</span>
-          <span data-lang="en">Arrival Guide</span>
-          <span data-lang="de">Ankunftsguide</span>
-        </div>
-        <div data-lang="nl" class="active"><h1>Welkom bij Zeedijk 44</h1><p class="hero-sub">Alles wat u nodig hebt voor een vlotte aankomst in De Panne.</p></div>
-        <div data-lang="fr"><h1>Bienvenue au Zeedijk 44</h1><p class="hero-sub">Tout ce qu'il vous faut pour une arrivée sereine à La Panne.</p></div>
-        <div data-lang="en"><h1>Welcome to Zeedijk 44</h1><p class="hero-sub">Everything you need for a smooth arrival in De Panne.</p></div>
-        <div data-lang="de"><h1>Willkommen im Zeedijk 44</h1><p class="hero-sub">Alles, was Sie für eine entspannte Ankunft in De Panne brauchen.</p></div>
-        <div class="address-pill"><i class="bi bi-geo-alt-fill"></i> Zeedijk 44 · De Panne</div>
-      </div>
-    </div>
-  </div>
+<header class="hero"><div class="bg"></div><div class="wrap">
+<div class="pill"><i class="bi bi-geo-alt-fill"></i> De Panne · <span data-t="eyebrow"></span></div>
+<h1 data-t="h1"></h1>
+<p class="sub" data-t="sub"></p>
+<form class="widget" onsubmit="return false">
+<label><span data-t="in"></span><input type="date" id="ci"/></label>
+<label><span data-t="out"></span><input type="date" id="co"/></label>
+<div class="go"><button type="button" class="btn gold" id="wa" data-t="dbtn"></button><a class="btn air" id="la" target="_blank" rel="noopener">Airbnb</a><a class="btn bk" id="lb" target="_blank" rel="noopener">Booking.com</a></div>
+</form>
+</div></header>
 
-  <div class="content">
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
-    <!-- Welkomstbanner -->
-    <div class="welcome-banner">
-      <div class="welcome-icon">🌊</div>
-      <div data-lang="nl" class="active"><h2>Fijn dat u er bent!</h2><p>Geniet van uw verblijf met zeezicht in <strong>De Panne</strong>.</p></div>
-      <div data-lang="fr"><h2>Bienvenue !</h2><p>Profitez de votre séjour avec vue sur mer à <strong>La Panne</strong>.</p></div>
-      <div data-lang="en"><h2>Good to have you here!</h2><p>Enjoy your stay with sea views in <strong>De Panne</strong>.</p></div>
-      <div data-lang="de"><h2>Schön, dass Sie da sind!</h2><p>Genießen Sie Ihren Aufenthalt mit Meerblick in <strong>De Panne</strong>.</p></div>
-    </div>
+<section id="ruimte"><div class="wrap">
+<div class="kicker rv" data-t="k_space"></div>
+<h2 class="rv" data-t="h_space"></h2>
+<div class="bento">
+<div class="tile t-img rv"><span data-t="cap"></span></div>
+<div class="tile t-rate rv"><div class="big">4,93</div><p>Airbnb · 186 reviews<br>Booking.com 9,5 / 10</p></div>
+<div class="tile t-num rv"><div class="big">75 m²</div><p data-t="m2"></p></div>
+<div class="tile t-text rv"><h3 data-t="t1h"></h3><p data-t="space1"></p></div>
+<div class="tile t-text rv"><h3 data-t="t2h"></h3><p data-t="space2"></p></div>
+</div></div></section>
 
-    <!-- Check-in/out -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon"><i class="bi bi-clock"></i></div>
-        <div class="card-title">
-          <span data-lang="nl" class="active">Aankomst & vertrek</span>
-          <span data-lang="fr">Arrivée & départ</span>
-          <span data-lang="en">Check-in & check-out</span>
-          <span data-lang="de">Anreise & Abreise</span>
-        </div>
-      </div>
-      <div class="times-grid">
-        <div class="time-box">
-          <div class="time-icon"><i class="bi bi-box-arrow-in-right"></i></div>
-          <div class="time-label">
-            <span data-lang="nl" class="active">Check-in</span>
-            <span data-lang="fr">Arrivée</span>
-            <span data-lang="en">Check-in</span>
-            <span data-lang="de">Anreise</span>
-          </div>
-          <div class="time-value">16:00</div>
-        </div>
-        <div class="time-box">
-          <div class="time-icon"><i class="bi bi-box-arrow-right"></i></div>
-          <div class="time-label">
-            <span data-lang="nl" class="active">Check-out</span>
-            <span data-lang="fr">Départ</span>
-            <span data-lang="en">Check-out</span>
-            <span data-lang="de">Abreise</span>
-          </div>
-          <div class="time-value">10:00</div>
-        </div>
-      </div>
-    </div>
+<section style="padding-top:0"><div class="wrap">
+<div class="kicker rv" data-t="k_gal"></div>
+<h2 class="rv" data-t="h_gal"></h2>
+<div class="gal rv" id="gal"></div>
+</div></section>
 
-    <!-- Toegang -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon"><i class="bi bi-key"></i></div>
-        <div class="card-title">
-          <span data-lang="nl" class="active">Toegang & sleutel</span>
-          <span data-lang="fr">Accès & clé</span>
-          <span data-lang="en">Access & key</span>
-          <span data-lang="de">Zugang & Schlüssel</span>
-        </div>
-      </div>
+<dialog id="lightbox"><img id="lbi" alt=""/><p id="lbc"></p>
+<button class="nb pv" aria-label="Previous">‹</button><button class="nb nx" aria-label="Next">›</button><button class="nb cl" aria-label="Close">×</button></dialog>
 
-      <div class="photo-wrap">
-        <img src="Deur44.jpeg" alt="Ingang Zeedijk 44"/>
-        <div class="photo-caption">
-          <span data-lang="nl" class="active">Ingang Zeedijk 44</span>
-          <span data-lang="fr">Entrée Zeedijk 44</span>
-          <span data-lang="en">Entrance Zeedijk 44</span>
-          <span data-lang="de">Eingang Zeedijk 44</span>
-        </div>
-      </div>
+<section style="padding-top:0"><div class="wrap">
+<div class="kicker rv" data-t="k_am"></div>
+<h2 class="rv" data-t="h_am"></h2>
+<div class="chips rv" id="am"></div>
+</div></section>
 
-      <div data-lang="nl" class="active">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text">Ga naar de <strong>sleutelbox</strong> aan de voordeur. Er hangen 3 boxen — neem de <strong>witte</strong>.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text">Voer de code in en haal de sleutel op.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text">Neem de <strong>lift naar de 8ste verdieping</strong>.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-text">Neem daarna <strong>1 trap omhoog</strong> naar de 9de verdieping.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">5</div>
-          <div class="step-text">Open de deur van het appartement met de sleutel.</div>
-        </div>
-      </div>
+<section style="padding-top:0"><div class="wrap"><div class="bento">
+<div class="tile t-loc rv">
+<div class="kicker" data-t="k_loc"></div>
+<h3 data-t="h_loc"></h3>
+<p data-t="loc"></p>
+<a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Zeedijk+44+De+Panne" data-t="map"></a>
+</div></div></div></section>
 
-      <div data-lang="fr">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text">Allez à la <strong>boîte à clés</strong> à l'entrée. Il y en a 3 — prenez la <strong>blanche</strong>.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text">Entrez le code et récupérez la clé.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text">Prenez <strong>l'ascenseur jusqu'au 8e étage</strong>.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-text">Montez ensuite <strong>1 étage à pied</strong> jusqu'au 9e.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">5</div>
-          <div class="step-text">Ouvrez la porte de l'appartement avec la clé.</div>
-        </div>
-      </div>
+<section style="padding-top:0"><div class="wrap">
+<div class="kicker rv" data-t="k_rules"></div>
+<h2 class="rv" data-t="h_rules"></h2>
+<div class="rules rv" id="rules"></div>
+</div></section>
 
-      <div data-lang="en">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text">Go to the <strong>key box</strong> at the entrance. There are 3 boxes — take the <strong>white</strong> one.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text">Enter the code and retrieve the key.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text">Take the <strong>lift to the 8th floor</strong>.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-text">Then walk <strong>1 flight of stairs up</strong> to the 9th floor.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">5</div>
-          <div class="step-text">Open the apartment door with the key.</div>
-        </div>
-      </div>
+<section id="boeken" style="padding-top:0"><div class="book rv">
+<h2 data-t="h_book"></h2><p data-t="book"></p><p class="perk" data-t="perk"></p>
+<div class="row">
+<button type="button" class="btn gold" id="wa2" data-t="dbtn" style="flex:1 1 100%"></button>
+<a class="btn air" id="la2" target="_blank" rel="noopener">Airbnb</a>
+<a class="btn bk" id="lb2" target="_blank" rel="noopener">Booking.com</a>
+</div></div></section>
 
-      <div data-lang="de">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text">Gehen Sie zur <strong>Schlüsselbox</strong> am Eingang. Es hängen 3 Boxen — nehmen Sie die <strong>weiße</strong>.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text">Geben Sie den Code ein und entnehmen Sie den Schlüssel.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text">Nehmen Sie den <strong>Aufzug bis zum 8. Stockwerk</strong>.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-text">Gehen Sie dann <strong>1 Treppe hoch</strong> zum 9. Stockwerk.</div>
-        </div>
-        <div class="step">
-          <div class="step-num">5</div>
-          <div class="step-text">Öffnen Sie die Wohnungstür mit dem Schlüssel.</div>
-        </div>
-      </div>
+<dialog id="cap"><form method="dialog" id="cf">
+<h3 data-t="cq"></h3>
+<p id="cs" class="q"></p>
+<input id="ca" inputmode="numeric" autocomplete="off" required aria-labelledby="cs"/>
+<input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"/>
+<p id="ce" class="err" role="alert"></p>
+<div class="row2"><button type="button" class="btn" id="cx" data-t="ccancel" style="background:transparent;color:var(--ink)"></button><button class="btn gold" data-t="cgo"></button></div>
+</form></dialog>
+<div class="bar" id="bar"><a class="btn" href="#boeken" data-t="cta"></a></div>
+<footer>Zeedijk 44 · 8660 De Panne · <span data-t="lic"></span> 385197</footer>
 
-      <div class="code-box" style="margin-top:1.1rem;">
-        <div>
-          <div class="code-label">
-            <span data-lang="nl" class="active">Code sleutelbox</span>
-            <span data-lang="fr">Code boîte à clés</span>
-            <span data-lang="en">Key box code</span>
-            <span data-lang="de">Code Schlüsselbox</span>
-          </div>
-          <div class="code-value">2605</div>
-        </div>
-        <i class="bi bi-lock code-icon"></i>
-      </div>
-
-      <div class="tip">
-        <i class="bi bi-info-circle-fill"></i>
-        <span>
-          <span data-lang="nl" class="active">Vergeet niet de sleutel terug in de <strong>witte box</strong> te hangen bij vertrek.</span>
-          <span data-lang="fr">N'oubliez pas de remettre la clé dans la <strong>boîte blanche</strong> au départ.</span>
-          <span data-lang="en">Please return the key to the <strong>white box</strong> upon departure.</span>
-          <span data-lang="de">Bitte legen Sie den Schlüssel beim Abreisen in die <strong>weiße Box</strong> zurück.</span>
-        </span>
-      </div>
-    </div>
-
-    <!-- WiFi -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon"><i class="bi bi-wifi"></i></div>
-        <div class="card-title">
-          <span data-lang="nl" class="active">Wifi</span>
-          <span data-lang="fr">Wifi</span>
-          <span data-lang="en">Wi-Fi</span>
-          <span data-lang="de">WLAN</span>
-        </div>
-      </div>
-      <div class="wifi-box">
-        <div class="wifi-label">
-          <span data-lang="nl" class="active">Netwerknaam</span>
-          <span data-lang="fr">Nom du réseau</span>
-          <span data-lang="en">Network name</span>
-          <span data-lang="de">Netzwerkname</span>
-        </div>
-        <div class="wifi-value">WiFi-2.4-A939</div>
-      </div>
-      <div class="wifi-box">
-        <div class="wifi-label">
-          <span data-lang="nl" class="active">Wachtwoord</span>
-          <span data-lang="fr">Mot de passe</span>
-          <span data-lang="en">Password</span>
-          <span data-lang="de">Passwort</span>
-        </div>
-        <div class="wifi-password">2A2B69F8AF</div>
-      </div>
-    </div>
-
-    <!-- Parking -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon"><i class="bi bi-p-circle"></i></div>
-        <div class="card-title">
-          <span data-lang="nl" class="active">Parkeren</span>
-          <span data-lang="fr">Parking</span>
-          <span data-lang="en">Parking</span>
-          <span data-lang="de">Parken</span>
-        </div>
-      </div>
-      <div data-lang="nl" class="active">
-        <p class="text-sm">Privé parking is mogelijk <strong>op aanvraag</strong>. Neem contact op via WhatsApp voor meer info en beschikbaarheid.</p>
-      </div>
-      <div data-lang="fr">
-        <p class="text-sm">Un parking privé est disponible <strong>sur demande</strong>. Contactez-nous via WhatsApp pour plus d'informations et la disponibilité.</p>
-      </div>
-      <div data-lang="en">
-        <p class="text-sm">Private parking is available <strong>on request</strong>. Contact us via WhatsApp for more information and availability.</p>
-      </div>
-      <div data-lang="de">
-        <p class="text-sm">Privatparkplatz ist <strong>auf Anfrage</strong> verfügbar. Kontaktieren Sie uns per WhatsApp für weitere Informationen und Verfügbarkeit.</p>
-      </div>
-    </div>
-
-    <!-- Contact -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon"><i class="bi bi-chat-dots"></i></div>
-        <div class="card-title">
-          <span data-lang="nl" class="active">Contact</span>
-          <span data-lang="fr">Contact</span>
-          <span data-lang="en">Contact</span>
-          <span data-lang="de">Kontakt</span>
-        </div>
-      </div>
-      <div data-lang="nl" class="active">
-        <p class="text-sm" style="margin-bottom:0.85rem;">Vragen of hulp nodig? Neem gerust contact op via WhatsApp.</p>
-      </div>
-      <div data-lang="fr">
-        <p class="text-sm" style="margin-bottom:0.85rem;">Des questions ou besoin d'aide ? Contactez-nous via WhatsApp.</p>
-      </div>
-      <div data-lang="en">
-        <p class="text-sm" style="margin-bottom:0.85rem;">Questions or need help? Feel free to reach out via WhatsApp.</p>
-      </div>
-      <div data-lang="de">
-        <p class="text-sm" style="margin-bottom:0.85rem;">Fragen oder brauchen Sie Hilfe? Kontaktieren Sie uns gerne per WhatsApp.</p>
-      </div>
-      <div class="contact-box">
-        <i class="bi bi-whatsapp contact-icon"></i>
-        <div>
-          <div class="contact-number">0472 83 00 54</div>
-          <div class="contact-label">WhatsApp</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Locatie -->
-    <div class="card">
-      <div class="card-head">
-        <div class="card-icon"><i class="bi bi-geo-alt"></i></div>
-        <div class="card-title">
-          <span data-lang="nl" class="active">Locatie</span>
-          <span data-lang="fr">Localisation</span>
-          <span data-lang="en">Location</span>
-          <span data-lang="de">Lage</span>
-        </div>
-      </div>
-      <div data-lang="nl" class="active">
-        <p class="text-sm">Zeedijk 44, 8660 De Panne — direct aan het strand, 9de verdieping.</p>
-      </div>
-      <div data-lang="fr">
-        <p class="text-sm">Zeedijk 44, 8660 La Panne — directement sur la plage, 9e étage.</p>
-      </div>
-      <div data-lang="en">
-        <p class="text-sm">Zeedijk 44, 8660 De Panne — directly on the beach, 9th floor.</p>
-      </div>
-      <div data-lang="de">
-        <p class="text-sm">Zeedijk 44, 8660 De Panne — direkt am Strand, 9. Stockwerk.</p>
-      </div>
-      <div style="margin-top:0.75rem;">
-        <a class="btn-map" href="https://maps.google.com/?q=Zeedijk+44+De+Panne" target="_blank" rel="noopener">
-          <i class="bi bi-map"></i>
-          <span data-lang="nl" class="active">Open in Maps</span>
-          <span data-lang="fr">Ouvrir dans Maps</span>
-          <span data-lang="en">Open in Maps</span>
-          <span data-lang="de">In Maps öffnen</span>
-        </a>
-      </div>
-    </div>
-
-  </div>
-
-  <footer>
-    <strong>Zeedijk 44</strong> · De Panne &nbsp;·&nbsp;
-    <span data-lang="nl" class="active">Fijn verblijf!</span>
-    <span data-lang="fr">Bon séjour !</span>
-    <span data-lang="en">Enjoy your stay!</span>
-    <span data-lang="de">Angenehmen Aufenthalt!</span>
-  </footer>
-
-  <script>
-    function setLang(lang) {
-      document.querySelectorAll('[data-lang]').forEach(el => {
-        el.classList.toggle('active', el.dataset.lang === lang);
-      });
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
-      });
-    }
-  </script>
+<script>
+const T={
+nl:{k_gal:"Foto's",h_gal:"Kijk binnen",gcap:["Living met terras","Keuken en gang","Gang en terrasdeur","Strand vanuit het penthouse","Slaapkamer met opklapbed"],cq:"Even checken of je geen robot bent",ccancel:"Annuleer",cgo:"Open WhatsApp",cerr:"Fout, probeer opnieuw",dbtn:"Direct boeken · goedkoper",perk:"Direct boeken bij ons is goedkoper dan via Airbnb of Booking.com, met exact dezelfde service en dezelfde zorg.",wam:"Hallo! Ik wil graag direct boeken voor Zeedijk 44",eyebrow:"Aan zee",h1:"Wakker worden met de zee",sub:"Gerenoveerd penthouse op de 9de verdieping met frontaal zeezicht en twee zonneterrassen.",in:"Aankomst",out:"Vertrek",cta:"Boek je verblijf",
+k_space:"Het penthouse",h_space:"Ruim, licht en recht op de golven",cap:"Living met zeezicht",m2:"~40 m² binnen + 35 m² terrassen",t1h:"Zee vooraan",space1:"Open uitzicht op de golven vanuit je keuken, zetel en terras. Stijlvol gerenoveerd (2019), speelse kleuren, luxueuze afwerking.",t2h:"Duinen achteraan",space2:"Aan de duinzijde zie je de Houtsaegerduinen en het Calmeynbos. Terrassen sinds 2023, een inklapbaar Auping-bed en domotica.",
+k_am:"Alles aan boord",h_am:"Voorzieningen",am:["Frontaal zeezicht","2 zonneterrassen","Lift","Gratis wifi","Volledig uitgeruste keuken","Nespresso","Wasmachine & droger","Netflix","Werkplek","Hypoallergeen","Gratis parkeren op straat","Privéparking op aanvraag","Babybed op aanvraag"],
+k_loc:"Locatie",h_loc:"Op de dijk, aan het breedste strand van België",loc:"Restaurants, cafés en ijssalons liggen voor de deur, het centrum van De Panne is op wandelafstand. Wandel door Natuurreservaat De Westhoek (2,3 km) of bezoek Plopsaland en het Paul Delvaux Museum.",map:"Open in Maps",
+rev:["“Perfect location with fantastic views.”","“Top Lage, großartiger Ausblick aufs Meer!”","Superhost sinds 13 jaar","Locatie 10 / 10","Gastvrijheid & uitzicht","93% vijf sterren"],
+k_rules:"Goed om te weten",h_rules:"Huisregels",rules:[["clock","Check-in vanaf 16:00"],["box-arrow-right","Check-out voor 10:00"],["ban","Niet roken"],["slash-circle","Geen huisdieren"],["moon-stars","Stilte 22:00 – 07:00"],["person-check","Min. leeftijd 18"]],
+h_book:"Klaar voor zee?",book:"Reserveer via Airbnb of Booking.com, of stuur ons een WhatsApp-bericht.",lic:"Vergunningsnr."},
+en:{k_gal:"Photos",h_gal:"Take a look inside",gcap:["Living room and terrace","Kitchen and hallway","Hallway and terrace door","Beach seen from the penthouse","Bedroom with fold-away bed"],cq:"Quick check that you are human",ccancel:"Cancel",cgo:"Open WhatsApp",cerr:"Wrong, try again",dbtn:"Book direct · cheaper",perk:"Booking directly with us is cheaper than via Airbnb or Booking.com, with exactly the same service and care.",wam:"Hello! I would like to book Zeedijk 44 directly",eyebrow:"By the sea",h1:"Wake up to the sea",sub:"Renovated 9th-floor penthouse with a frontal sea view and two sun terraces.",in:"Arrival",out:"Departure",cta:"Book your stay",
+k_space:"The penthouse",h_space:"Spacious, bright and right on the waves",cap:"Living room with sea view",m2:"~40 m² inside + 35 m² of terraces",t1h:"Sea at the front",space1:"Open views of the waves from your kitchen, sofa and terrace. Stylishly renovated (2019), playful colours, luxurious finish.",t2h:"Dunes at the back",space2:"The dune side overlooks the Houtsaeger dunes and Calmeynbos forest. Terraces since 2023, a fold-away Auping bed and home automation.",
+k_am:"Everything on board",h_am:"Amenities",am:["Frontal sea view","2 sun terraces","Lift","Free Wi-Fi","Fully equipped kitchen","Nespresso","Washer & dryer","Netflix","Workspace","Hypoallergenic","Free street parking","Private parking on request","Cot on request"],
+k_loc:"Location",h_loc:"On the promenade, at Belgium's widest beach",loc:"Restaurants, cafés and ice-cream parlours on your doorstep, the centre of De Panne a short walk away. Hike the Westhoek nature reserve (2.3 km) or visit Plopsaland and the Paul Delvaux Museum.",map:"Open in Maps",
+rev:["“Perfect location with fantastic views.”","“Top Lage, großartiger Ausblick aufs Meer!”","13-year Superhost","Location 10 / 10","Hospitality & view","93% five stars"],
+k_rules:"Good to know",h_rules:"House rules",rules:[["clock","Check-in from 4 PM"],["box-arrow-right","Check-out by 10 AM"],["ban","No smoking"],["slash-circle","No pets"],["moon-stars","Quiet 10 PM – 7 AM"],["person-check","Minimum age 18"]],
+h_book:"Ready for the sea?",book:"Book via Airbnb or Booking.com, or send us a WhatsApp message.",lic:"Licence no."},
+fr:{k_gal:"Photos",h_gal:"Jetez un œil",gcap:["Salon et terrasse","Cuisine et couloir","Couloir et porte-terrasse","Plage vue du penthouse","Chambre avec lit escamotable"],cq:"Vérifions que vous êtes humain",ccancel:"Annuler",cgo:"Ouvrir WhatsApp",cerr:"Erreur, réessayez",dbtn:"Réserver en direct · moins cher",perk:"Réserver directement chez nous coûte moins cher que via Airbnb ou Booking.com, avec exactement le même service.",wam:"Bonjour ! Je souhaite réserver Zeedijk 44 en direct",eyebrow:"Au bord de la mer",h1:"Réveillez-vous face à la mer",sub:"Penthouse rénové au 9e étage avec vue frontale sur la mer et deux terrasses ensoleillées.",in:"Arrivée",out:"Départ",cta:"Réserver",
+k_space:"Le penthouse",h_space:"Spacieux, lumineux, face aux vagues",cap:"Salon avec vue mer",m2:"~40 m² intérieur + 35 m² de terrasses",t1h:"La mer devant",space1:"Vue dégagée sur les vagues depuis la cuisine, le canapé et la terrasse. Rénové avec style (2019), couleurs ludiques, finitions luxueuses.",t2h:"Les dunes derrière",space2:"Côté dunes : dunes du Houtsaeger et Calmeynbos. Terrasses depuis 2023, lit Auping escamotable et domotique.",
+k_am:"Tout à bord",h_am:"Équipements",am:["Vue frontale mer","2 terrasses","Ascenseur","Wifi gratuit","Cuisine équipée","Nespresso","Lave-linge & sèche-linge","Netflix","Espace de travail","Hypoallergénique","Parking gratuit dans la rue","Parking privé sur demande","Lit bébé sur demande"],
+k_loc:"Localisation",h_loc:"Sur la digue, face à la plus large plage de Belgique",loc:"Restaurants, cafés et glaciers au pied de l'immeuble, centre de La Panne à pied. Réserve du Westhoek (2,3 km), Plopsaland, musée Paul Delvaux.",map:"Ouvrir dans Maps",
+rev:["“Perfect location with fantastic views.”","“Top Lage, großartiger Ausblick aufs Meer!”","Superhost depuis 13 ans","Emplacement 10 / 10","Accueil & vue","93 % cinq étoiles"],
+k_rules:"Bon à savoir",h_rules:"Règlement",rules:[["clock","Arrivée dès 16h00"],["box-arrow-right","Départ avant 10h00"],["ban","Non-fumeur"],["slash-circle","Animaux non admis"],["moon-stars","Calme 22h00 – 07h00"],["person-check","Âge minimum 18 ans"]],
+h_book:"Prêt pour la mer ?",book:"Réservez via Airbnb ou Booking.com, ou écrivez-nous sur WhatsApp.",lic:"N° de licence"},
+de:{k_gal:"Fotos",h_gal:"Ein Blick hinein",gcap:["Wohnzimmer und Terrasse","Küche und Flur","Flur und Terrassentür","Strand vom Penthouse aus","Schlafzimmer mit Klappbett"],cq:"Kurzer Check, dass Sie ein Mensch sind",ccancel:"Abbrechen",cgo:"WhatsApp öffnen",cerr:"Falsch, bitte erneut",dbtn:"Direkt buchen · günstiger",perk:"Direkt bei uns zu buchen ist günstiger als über Airbnb oder Booking.com, mit genau demselben Service.",wam:"Hallo! Ich möchte Zeedijk 44 direkt buchen",eyebrow:"Am Meer",h1:"Aufwachen mit Meerblick",sub:"Renoviertes Penthouse im 9. Stock mit direktem Meerblick und zwei Sonnenterrassen.",in:"Anreise",out:"Abreise",cta:"Jetzt buchen",
+k_space:"Das Penthouse",h_space:"Weit, hell und direkt an den Wellen",cap:"Wohnzimmer mit Meerblick",m2:"~40 m² innen + 35 m² Terrassen",t1h:"Meer vorne",space1:"Freier Blick auf die Wellen von Küche, Sofa und Terrasse. Stilvoll renoviert (2019), verspielte Farben, edle Ausstattung.",t2h:"Dünen hinten",space2:"Auf der Dünenseite: Houtsaeger-Dünen und Calmeynbos. Terrassen seit 2023, klappbares Auping-Bett, Hausautomation.",
+k_am:"Alles an Bord",h_am:"Ausstattung",am:["Direkter Meerblick","2 Sonnenterrassen","Aufzug","Gratis-WLAN","Voll ausgestattete Küche","Nespresso","Waschmaschine & Trockner","Netflix","Arbeitsplatz","Allergikerfreundlich","Gratis Parken an der Straße","Privatparkplatz auf Anfrage","Babybett auf Anfrage"],
+k_loc:"Lage",h_loc:"An der Promenade, am breitesten Strand Belgiens",loc:"Restaurants, Cafés und Eisdielen vor der Tür, das Zentrum von De Panne zu Fuß erreichbar. Naturschutzgebiet Westhoek (2,3 km), Plopsaland, Paul-Delvaux-Museum.",map:"In Maps öffnen",
+rev:["“Perfect location with fantastic views.”","“Top Lage, großartiger Ausblick aufs Meer!”","Superhost seit 13 Jahren","Lage 10 / 10","Gastfreundschaft & Aussicht","93 % fünf Sterne"],
+k_rules:"Gut zu wissen",h_rules:"Hausregeln",rules:[["clock","Check-in ab 16:00"],["box-arrow-right","Check-out bis 10:00"],["ban","Nichtraucher"],["slash-circle","Keine Haustiere"],["moon-stars","Ruhe 22:00–07:00"],["person-check","Mindestalter 18"]],
+h_book:"Bereit fürs Meer?",book:"Buchen Sie über Airbnb oder Booking.com, oder schreiben Sie uns per WhatsApp.",lic:"Lizenznr."}
+};
+const $=id=>document.getElementById(id);
+function links(){
+  const a=$('ci').value,b=$('co').value,ok=a&&b&&b>a;
+  $('co').min=a||'';
+  const air='https://www.airbnb.be/rooms/11015497'+(ok?`?check_in=${a}&check_out=${b}&adults=2`:''),
+        bk='https://www.booking.com/hotel/be/zeedijk44.html'+(ok?`?checkin=${a}&checkout=${b}&group_adults=2&no_rooms=1`:'');
+  ['la','la2'].forEach(i=>$(i).href=air);
+  const wm=T[document.documentElement.lang].wam+(ok?` (${a} → ${b})`:'');
+  window.WM=wm;['lb','lb2'].forEach(i=>$(i).href=bk);
+}
+function setLang(l){
+  const t=T[l];document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  const AI=['water','brightness-high','arrow-down-up','wifi','egg-fried','cup-hot','basket','tv','laptop','flower1','p-circle','car-front','balloon-heart'];
+  $('am').innerHTML=t.am.map((x,n)=>`<div class="chip"><i class="bi bi-${AI[n]}"></i>${x}</div>`).join('');
+  $('rules').innerHTML=t.rules.map(([i,x])=>`<div><i class="bi bi-${i}"></i>${x}</div>`).join('');
+  const m=t.rev.map(x=>`<span>${x}</span>`).join('');$('mq').innerHTML=m+m;
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  buildG();
+  try{localStorage.lang=l}catch(e){}
+  if($('ci'))links();
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('ci').min=new Date().toISOString().slice(0,10);
+$('ci').onchange=()=>{if($('co').value<=$('ci').value)$('co').value='';links()};$('co').onchange=links;
+const GP=['airbnb-3','airbnb-2','airbnb-4','airbnb-5','airbnb-6'];let gi=0;
+function showG(n){gi=(n+GP.length)%GP.length;$('lbi').src='fotos/'+GP[gi]+'.jpg';$('lbc').textContent=T[document.documentElement.lang].gcap[gi]}
+function buildG(){$('gal').innerHTML=GP.map((f,n)=>`<button class="g${n+1}" data-n="${n}"><img src="fotos/${f}.jpg" alt="${T[document.documentElement.lang].gcap[n]}" loading="lazy"/></button>`).join('')}
+$('gal').onclick=e=>{const b=e.target.closest('button');if(b){showG(+b.dataset.n);$('lightbox').showModal()}};
+document.querySelector('#lightbox .pv').onclick=()=>showG(gi-1);document.querySelector('#lightbox .nx').onclick=()=>showG(gi+1);document.querySelector('#lightbox .cl').onclick=()=>$('lightbox').close();
+$('lightbox').onclick=e=>{if(e.target===$('lightbox'))$('lightbox').close()};
+$('lightbox').onkeydown=e=>{if(e.key==='ArrowLeft')showG(gi-1);if(e.key==='ArrowRight')showG(gi+1)};
+let l='nl';try{l=localStorage.lang||(T[navigator.language.slice(0,2)]?navigator.language.slice(0,2):'nl')}catch(e){}
+setLang(l);links();
+let cn;
+function ask(){const x=2+Math.random()*7|0,y=2+Math.random()*7|0;cn=x+y;$('cs').textContent=x+' + '+y+' = ?';$('ca').value='';$('ce').textContent='';$('cap').open||$('cap').showModal();$('ca').focus()}
+['wa','wa2'].forEach(i=>$(i).onclick=ask);
+$('cx').onclick=()=>$('cap').close();
+$('cf').onsubmit=e=>{
+  e.preventDefault();
+  if($('hp').value||+$('ca').value!==cn){$('ce').textContent=T[document.documentElement.lang].cerr;const m=T[document.documentElement.lang].cerr;ask();$('ce').textContent=m;return}
+  $('cap').close();
+  // ponytail: number only decoded client-side after a human check; deters scrapers, not targeted bots
+  open('https://wa.me/'+atob('MzI0NzI4MzAwNTQ=')+'?text='+encodeURIComponent(window.WM),'_blank','noopener');
+};
+const nav=$('nav'),bar=$('bar');
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40);bar.classList.toggle('show',scrollY>innerHeight*.7)},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*80+'ms';io.observe(e)});
+</script>
 </body>
 </html>
