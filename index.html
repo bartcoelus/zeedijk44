@@ -313,7 +313,7 @@ body{padding-bottom:5rem}
 </div>
 
 <div class="bar" id="bar"><a class="btn" href="#boeken" data-t="cta">Boek je verblijf</a></div>
-<footer>Zeedijk 44 · 8660 De Panne · <span data-t="lic">Vergunningsnr.</span> 385197</footer>
+<footer>Zeedijk 44 · 8660 De Panne · <span data-t="lic">Vergunningsnr.</span> 385197 · <a id="em" href="#" style="color:inherit"></a></footer>
 
 <script>
 const T={
@@ -484,6 +484,7 @@ $('cf').onsubmit=e=>{
   // ponytail: number only decoded client-side after a human check; deters scrapers, not targeted bots
   open('https://wa.me/'+atob('MzI0NzI4MzAwNTQ=')+'?text='+encodeURIComponent(window.WM),'_blank','noopener');
 };
+{const m=atob('aW5mb0B6ZWVkaWprNDQuYmU='),e=$('em');e.href='mailto:'+m;e.textContent=m}
 const nav=$('nav'),bar=$('bar');
 addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40);bar.classList.toggle('show',scrollY>innerHeight*.7&&$('boeken').getBoundingClientRect().top>innerHeight*.85)},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
