@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 150 1050 1050" class="snoes" role="img" aria-label="Snoes">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="175 205 900 900" class="snoes" role="img" aria-label="Snoes">
 
   <g class="sparks" fill="none" stroke="#ffc03d" stroke-width="28" stroke-linecap="round">
     <path d="M856 234 L828 304"/><path d="M940 298 L890 350"/><path d="M990 396 L932 414"/>
   </g>
 
   <g class="armL"><path fill="#8a8e9b" d="M182 705 C176 672 226 668 288 702 C360 742 420 804 458 856 L444 934 C380 928 292 892 216 830 C196 808 204 800 238 806 C192 782 176 742 182 705Z"/></g>
-  <g class="armR"><g transform="translate(1248 0) scale(-1 1)"><path fill="#8a8e9b" d="M182 705 C176 672 226 668 288 702 C360 742 420 804 458 856 L444 934 C380 928 292 892 216 830 C196 808 204 800 238 806 C192 782 176 742 182 705Z"/></g></g>
+  <g class="armR"><path fill="#8a8e9b" d="M 1066 705 C 1072 672 1022 668 960 702 C 888 742 828 804 790 856 L 804 934 C 868 928 956 892 1032 830 C 1052 808 1044 800 1010 806 C 1056 782 1072 742 1066 705 Z"/></g>
 
   <g class="shirt">
     <path fill="#faf6ef" d="M556 940 L700 940 L690 1110 L570 1110Z"/>
