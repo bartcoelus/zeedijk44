@@ -216,6 +216,7 @@
     dialog{border:0;border-radius:20px;padding:1.5rem;width:min(92vw,360px);margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.4);background:var(--cream);color:var(--text)}
     dialog::backdrop{background:rgba(20,50,66,.6)}
     dialog h3{font-family:'Playfair Display',serif;color:var(--ocean);font-size:1.15rem;margin-bottom:.6rem}
+    canvas#cs{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:.7rem}
     dialog .q{font:700 1.8rem 'Playfair Display',serif;margin-bottom:.5rem}
     dialog input{width:100%;font:700 1.1rem Lato,sans-serif;padding:.7rem 1rem;border:2px solid var(--border);border-radius:12px}
     .err{color:#c0392b;font-size:.82rem;min-height:1.3rem;margin:.35rem 0}
@@ -574,7 +575,7 @@
   </footer>
 
   <dialog id="cap"><form method="dialog" id="cf">
-    <h3 id="cq"></h3><p id="cs" class="q"></p>
+    <h3 id="cq"></h3><canvas id="cs" width="300" height="84" role="img" aria-label="Verification image: type the result of the sum"></canvas>
     <input id="ca" inputmode="numeric" autocomplete="off" required aria-labelledby="cs"/>
     <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"/>
     <p id="ce" class="err" role="alert"></p>
@@ -594,10 +595,31 @@
     const CT={nl:["Even checken of je geen robot bent","Annuleer","Toon nummer","Fout, probeer opnieuw"],fr:["Vérifions que vous êtes humain","Annuler","Afficher le numéro","Erreur, réessayez"],en:["Quick check that you are human","Cancel","Show number","Wrong, try again"],de:["Kurzer Check, dass Sie ein Mensch sind","Abbrechen","Nummer zeigen","Falsch, bitte erneut"]};
     const curLang=()=>document.querySelector('.lang-btn.active').textContent.toLowerCase();
     let cn;
+function mk(){
+  const R=n=>Math.random()*n,minus=Math.random()<.4;let x=3+(R(8)|0),y=2+(R(8)|0);
+  if(minus&&y>=x)[x,y]=[y+1,x];
+  const ans=minus?x-y:x+y,txt=x+(minus?' − ':' + ')+y,c=$('cs'),g=c.getContext('2d'),W=c.width,H=c.height;
+  g.clearRect(0,0,W,H);g.fillStyle='#efeadf';g.fillRect(0,0,W,H);
+  for(let i=0;i<260;i++){g.fillStyle=`hsla(${R(360)},45%,45%,${.15+R(.3)})`;g.fillRect(R(W),R(H),1+R(3),1+R(3))}
+  const fonts=['Georgia','Courier New','Arial Black','Trebuchet MS','Times New Roman'];
+  let px=22;
+  for(const ch of txt){
+    g.save();g.font=`${30+R(16)|0}px ${fonts[R(fonts.length)|0]}`;g.fillStyle=`hsl(${R(360)},60%,${22+R(18)}%)`;
+    g.translate(px,H/2+10+R(14)-7);g.rotate((R(1)-.5)*.7);g.transform(1,(R(1)-.5)*.5,(R(1)-.5)*.5,1,0,0);
+    g.fillText(ch,0,0);px+=g.measureText(ch).width+6+R(8);g.restore();
+  }
+  for(let i=0;i<4;i++){
+    g.strokeStyle=`hsla(${R(360)},55%,35%,.75)`;g.lineWidth=1.2+R(1.6);g.beginPath();
+    const y0=R(H),a=4+R(10),f=.02+R(.05);g.moveTo(0,y0);
+    for(let X=0;X<=W;X+=4)g.lineTo(X,y0+Math.sin(X*f+R(1))*a+(R(1)-.5)*10);
+    g.stroke();
+  }
+  return ans;
+}
     function ask(){
-      const t=CT[curLang()],x=2+Math.random()*7|0,y=2+Math.random()*7|0;cn=x+y;
+      const t=CT[curLang()];cn=mk();
       $('cq').textContent=t[0];$('cx').textContent=t[1];$('cg').textContent=t[2];
-      $('cs').textContent=x+' + '+y+' = ?';$('ca').value='';$('ce').textContent='';
+      $('ca').value='';$('ce').textContent='';
       $('cap').open||$('cap').showModal();$('ca').focus();
     }
     $('wabox').onclick=ask;
