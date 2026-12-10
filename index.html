@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#083a52"/>
 <title>Zeedijk 44 · Penthouse met zeezicht in De Panne</title>
 <meta name="description" content="Gerenoveerd penthouse op de 9de verdieping aan de zeedijk van De Panne: frontaal zeezicht en twee zonneterrassen."/>
+<meta property="og:type" content="website"/><meta property="og:title" content="Zeedijk 44 · Penthouse met zeezicht in De Panne"/><meta property="og:description" content="Gerenoveerd penthouse op de 9de verdieping met frontaal zeezicht en twee zonneterrassen."/><meta property="og:image" content="https://zeedijk44.be/fotos/airbnb-1.jpg"/><link rel="canonical" href="https://zeedijk44.be/"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Apartment", "name": "Zeedijk 44 · Penthouse met zeezicht", "url": "https://zeedijk44.be/", "image": "https://zeedijk44.be/fotos/airbnb-1.jpg", "description": "Gerenoveerd penthouse op de 9de verdieping aan de zeedijk van De Panne: frontaal zeezicht en twee zonneterrassen.", "address": {"@type": "PostalAddress", "streetAddress": "Zeedijk 44", "postalCode": "8660", "addressLocality": "De Panne", "addressCountry": "BE"}, "numberOfBedrooms": 1, "numberOfBathroomsTotal": 1, "occupancy": {"@type": "QuantitativeValue", "maxValue": 2}, "petsAllowed": false, "checkinTime": "16:00", "checkoutTime": "10:00", "availableLanguage": ["nl", "fr", "en", "de"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Zeezicht", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Twee zonneterrassen", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Lift", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wifi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Volledig uitgeruste keuken", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wasmachine en droger", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Netflix", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Gratis parkeren in de straat", "value": true}], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.93", "bestRating": "5", "reviewCount": "186"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
@@ -190,7 +192,7 @@ dialog input:focus{outline:0;border-color:var(--wave)}
 #jf input:focus{border-color:var(--wave)}
 #jf button{border:0;border-radius:50%;width:44px;height:44px;background:var(--ink);color:#fff;font-size:1.1rem;cursor:pointer}
 .jn{font-size:.68rem;color:var(--muted);text-align:center;padding:0 .8rem .6rem;background:var(--cream)}
-@media(max-width:760px){#jb{bottom:5.3rem}#jb span.l{display:none}#jb{padding:.2rem}#jp{right:0;bottom:0;width:100%;height:88vh;border-radius:24px 24px 0 0}}
+@media(max-width:760px){footer{padding-bottom:6.5rem}#jb{bottom:5.3rem}#jb span.l{display:none}#jb{padding:.2rem}#jp{right:0;bottom:0;width:100%;height:88vh;border-radius:24px 24px 0 0}}
 .faq{display:grid;gap:.6rem;max-width:760px}
 .faq details{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:0 1.2rem;transition:background .2s}
 .faq details[open]{background:#fff}
@@ -223,34 +225,34 @@ body{padding-bottom:5rem}
 <div class="langs"><button data-l="nl">NL</button><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="de">DE</button></div></div></nav>
 
 <header class="hero"><div class="bg"></div><div class="wrap">
-<div class="pill"><i class="bi bi-geo-alt-fill"></i> De Panne · <span data-t="eyebrow"></span></div>
-<h1 data-t="h1"></h1>
-<p class="sub" data-t="sub"></p>
+<div class="pill"><i class="bi bi-geo-alt-fill"></i> De Panne · <span data-t="eyebrow">Aan zee</span></div>
+<h1 data-t="h1">Wakker worden met de zee</h1>
+<p class="sub" data-t="sub">Gerenoveerd penthouse op de 9de verdieping met frontaal zeezicht en twee zonneterrassen.</p>
 <form class="widget" onsubmit="return false">
-<label><span data-t="in"></span><button type="button" class="dv" id="cid"></button><input type="hidden" id="ci"/></label>
-<label><span data-t="out"></span><button type="button" class="dv" id="cod"></button><input type="hidden" id="co"/></label>
+<label><span data-t="in">Aankomst</span><button type="button" class="dv" id="cid"></button><input type="hidden" id="ci"/></label>
+<label><span data-t="out">Vertrek</span><button type="button" class="dv" id="cod"></button><input type="hidden" id="co"/></label>
 <div id="cal" hidden></div>
 <p id="busy" role="alert" style="display:none;grid-column:1/-1;margin:0;color:#b4231a;font-weight:600;font-size:.9rem"></p>
-<div class="go"><button type="button" class="btn gold" id="wa" data-t="dbtn"></button><a class="btn air" id="la" target="_blank" rel="noopener">Airbnb</a><a class="btn bk" id="lb" target="_blank" rel="noopener">Booking.com</a></div>
+<div class="go"><button type="button" class="btn gold" id="wa" data-t="dbtn">Direct boeken · goedkoper</button><a class="btn air" id="la" target="_blank" rel="noopener">Airbnb</a><a class="btn bk" id="lb" target="_blank" rel="noopener">Booking.com</a></div>
 </form>
 </div></header>
 
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <section id="ruimte"><div class="wrap">
-<div class="kicker rv" data-t="k_space"></div>
-<h2 class="rv" data-t="h_space"></h2>
+<div class="kicker rv" data-t="k_space">Het penthouse</div>
+<h2 class="rv" data-t="h_space">Ruim, licht en recht op de golven</h2>
 <div class="bento">
-<div class="tile t-img rv"><span data-t="cap"></span></div>
+<div class="tile t-img rv"><span data-t="cap">Living met zeezicht</span></div>
 <div class="tile t-rate rv"><div class="big">4,93</div><p>Airbnb · 186 reviews<br>Booking.com 9,5 / 10</p></div>
-<div class="tile t-num rv"><div class="big">75 m²</div><p data-t="m2"></p></div>
-<div class="tile t-text rv"><h3 data-t="t1h"></h3><p data-t="space1"></p></div>
-<div class="tile t-text rv"><h3 data-t="t2h"></h3><p data-t="space2"></p></div>
+<div class="tile t-num rv"><div class="big">75 m²</div><p data-t="m2">~40 m² binnen + 35 m² terrassen</p></div>
+<div class="tile t-text rv"><h3 data-t="t1h">Zee vooraan</h3><p data-t="space1">Open uitzicht op de golven vanuit je keuken, zetel en terras. Stijlvol gerenoveerd (2019), speelse kleuren, luxueuze afwerking.</p></div>
+<div class="tile t-text rv"><h3 data-t="t2h">Duinen achteraan</h3><p data-t="space2">Aan de duinzijde zie je de Houtsaegerduinen en het Calmeynbos. Terrassen sinds 2023, een inklapbaar Auping-bed en domotica.</p></div>
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="kicker rv" id="fotos" data-t="k_gal"></div>
-<h2 class="rv" data-t="h_gal"></h2>
+<div class="kicker rv" id="fotos" data-t="k_gal">Foto's</div>
+<h2 class="rv" data-t="h_gal">Kijk binnen</h2>
 <div class="gal rv" id="gal"></div>
 </div></section>
 
@@ -258,57 +260,58 @@ body{padding-bottom:5rem}
 <button class="nb pv" aria-label="Previous">‹</button><button class="nb nx" aria-label="Next">›</button><button class="nb cl" aria-label="Close">×</button></dialog>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="kicker rv" id="voorzieningen" data-t="k_am"></div>
-<h2 class="rv" data-t="h_am"></h2>
-<div class="chips rv" id="am"></div>
+<div class="kicker rv" id="voorzieningen" data-t="k_am">Alles aan boord</div>
+<h2 class="rv" data-t="h_am">Voorzieningen</h2>
+<div class="chips rv" id="am"><div class="chip"><i class="bi bi-water"></i>Frontaal zeezicht</div><div class="chip"><i class="bi bi-brightness-high"></i>2 zonneterrassen</div><div class="chip"><i class="bi bi-arrow-down-up"></i>Lift</div><div class="chip"><i class="bi bi-wifi"></i>Gratis wifi</div><div class="chip"><i class="bi bi-egg-fried"></i>Volledig uitgeruste keuken</div><div class="chip"><i class="bi bi-cup-hot"></i>Nespresso</div><div class="chip"><i class="bi bi-basket"></i>Wasmachine &amp; droger</div><div class="chip"><i class="bi bi-tv"></i>Netflix</div><div class="chip"><i class="bi bi-laptop"></i>Werkplek</div><div class="chip"><i class="bi bi-flower1"></i>Hypoallergeen</div><div class="chip"><i class="bi bi-p-circle"></i>Gratis parkeren op straat</div><div class="chip"><i class="bi bi-car-front"></i>Privéparking op aanvraag</div><div class="chip"><i class="bi bi-balloon-heart"></i>Babybed op aanvraag</div></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="bento">
 <div class="tile t-loc rv">
-<div class="kicker" id="locatie" data-t="k_loc"></div>
-<h3 data-t="h_loc"></h3>
-<p data-t="loc"></p>
-<a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Zeedijk+44+De+Panne" data-t="map"></a>
+<div class="kicker" id="locatie" data-t="k_loc">Locatie</div>
+<h3 data-t="h_loc">Op de dijk, aan het breedste strand van België</h3>
+<p data-t="loc">Restaurants, cafés en ijssalons liggen voor de deur, het centrum van De Panne is op wandelafstand. Wandel door Natuurreservaat De Westhoek (2,3 km) of bezoek Plopsaland en het Paul Delvaux Museum.</p>
+<iframe title="Zeedijk 44, De Panne" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Zeedijk+44,+8660+De+Panne&output=embed" style="width:100%;height:220px;border:0;border-radius:16px;margin:.4rem 0 1rem"></iframe>
+<a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Zeedijk+44+De+Panne" data-t="map">Open in Maps</a>
 </div></div></div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="kicker rv" id="regels" data-t="k_rules"></div>
-<h2 class="rv" data-t="h_rules"></h2>
-<div class="rules rv" id="rules"></div>
+<div class="kicker rv" id="regels" data-t="k_rules">Voor een fijn verblijf</div>
+<h2 class="rv" data-t="h_rules">Zo geniet je het meest</h2>
+<div class="rules rv" id="rules"><div><i class="bi bi-clock"></i>Welkom vanaf 16:00</div><div><i class="bi bi-box-arrow-right"></i>Uitchecken tot 10:00</div><div><i class="bi bi-wind"></i>Rookvrij en lekker fris</div><div><i class="bi bi-flower1"></i>Allergievriendelijk, zonder huisdieren</div><div><i class="bi bi-moon-stars"></i>Rustige nachten, 22:00 – 07:00</div><div><i class="bi bi-sunset"></i>Terras en zonsondergang</div></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="kicker rv" id="faq" data-t="k_faq"></div>
-<h2 class="rv" data-t="h_faq"></h2>
-<div class="faq rv" id="faqs"></div>
+<div class="kicker rv" id="faq" data-t="k_faq">Goed om te weten</div>
+<h2 class="rv" data-t="h_faq">Veelgestelde vragen</h2>
+<div class="faq rv" id="faqs"><details><summary>Voor hoeveel personen is het appartement?</summary><p>Ideaal voor 2 personen, met 1 slaapkamer en 1 badkamer. Voor 3 of 4 personen vraag je het best even aan de gastheren, zij beslissen of dat past.</p></details><details><summary>Hoe laat kan ik in- en uitchecken?</summary><p>Inchecken kan vanaf 16:00 (tot 23:00), uitchecken tot 10:00. Laat vooraf weten hoe laat je aankomt. Vroeger of later is vaak mogelijk: vraag het gerust.</p></details><details><summary>Is er een lift?</summary><p>Ja. Neem de lift naar de 8ste verdieping en ga daarna één trap omhoog naar het penthouse op de 9de.</p></details><details><summary>Kan ik parkeren?</summary><p>Gratis parkeren op straat in de buurt. Privéparking is mogelijk op aanvraag.</p></details><details><summary>Zijn huisdieren of roken toegelaten?</summary><p>Nee: het penthouse is rookvrij en allergievriendelijk, huisdieren zijn niet toegelaten.</p></details><details><summary>Wat zit er in de keuken, en is er een wasmachine?</summary><p>Een volledig uitgeruste keuken met oven, kookplaat, magnetron, vaatwasser, koelkast, Nespresso, waterkoker en broodrooster. Er zijn ook een wasmachine en droger, wifi en Netflix.</p></details><details><summary>Zijn kinderen welkom?</summary><p>Kinderen van alle leeftijden zijn welkom. Een babybed is gratis beschikbaar op aanvraag.</p></details><details><summary>Is er een waarborg, en kan ik annuleren?</summary><p>Bij boeken via Booking.com wordt een waarborg van € 250 gevraagd, terugbetaald na inspectie. De annuleervoorwaarden hangen af van het kanaal en je data: bekijk ze bij het boeken of vraag het de gastheren.</p></details><details><summary>Waarom direct boeken?</summary><p>Direct boeken bij ons is goedkoper dan via Airbnb of Booking.com, met exact dezelfde service. Gebruik de gele knop Direct boeken (WhatsApp).</p></details><details><summary>Hoe kom ik er, en wat is er te doen?</summary><p>Station De Panne ligt op 3,5 km en luchthaven Oostende-Brugge op 23 km. Rond het appartement: het breedste strand van de kust, Plopsaland, het Calmeynbos en natuurreservaat De Westhoek.</p></details></div>
 </div></section>
 
 <section id="boeken" style="padding-top:0"><div class="book rv">
-<h2 data-t="h_book"></h2><p data-t="book"></p><p class="perk" data-t="perk"></p>
+<h2 data-t="h_book">Klaar voor zee?</h2><p data-t="book">Reserveer via Airbnb of Booking.com, of stuur ons een WhatsApp-bericht.</p><p class="perk" data-t="perk">Direct boeken bij ons is goedkoper dan via Airbnb of Booking.com, met exact dezelfde service en dezelfde zorg.</p>
 <div class="row">
-<button type="button" class="btn gold" id="wa2" data-t="dbtn" style="flex:1 1 100%"></button>
+<button type="button" class="btn gold" id="wa2" data-t="dbtn" style="flex:1 1 100%">Direct boeken · goedkoper</button>
 <a class="btn air" id="la2" target="_blank" rel="noopener">Airbnb</a>
 <a class="btn bk" id="lb2" target="_blank" rel="noopener">Booking.com</a>
 </div></div></section>
 
 <dialog id="cap"><form method="dialog" id="cf">
-<h3 data-t="cq"></h3>
+<h3 data-t="cq">Even checken of je geen robot bent</h3>
 <canvas id="cs" width="300" height="84" role="img" aria-label="Verification image: type the result of the sum"></canvas>
 <input id="ca" inputmode="numeric" autocomplete="off" required aria-labelledby="cs"/>
 <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"/>
 <p id="ce" class="err" role="alert"></p>
-<div class="row2"><button type="button" class="btn" id="cx" data-t="ccancel" style="background:transparent;color:var(--ink)"></button><button class="btn gold" data-t="cgo"></button></div>
+<div class="row2"><button type="button" class="btn" id="cx" data-t="ccancel" style="background:transparent;color:var(--ink)">Annuleer</button><button class="btn gold" data-t="cgo">Open WhatsApp</button></div>
 </form></dialog>
-<button id="jb" aria-label="Chat"><span class="av"><img src="fotos/gully.webp" alt="Gully"/></span><span class="l" data-t="jbtn"></span></button>
+<button id="jb" aria-label="Chat"><span class="av"><img src="fotos/gully.webp" alt="Gully"/></span><span class="l" data-t="jbtn">Vraag Gully</span></button>
 <div id="jp" role="dialog" aria-label="Gully">
-<header><span class="av"><img src="fotos/gully.webp" alt=""/></span><div><b>Gully</b><small data-t="jsub"></small></div><button id="jx" aria-label="Close">×</button></header>
+<header><span class="av"><img src="fotos/gully.webp" alt=""/></span><div><b>Gully</b><small data-t="jsub">AI-assistent van Zeedijk 44</small></div><button id="jx" aria-label="Close">×</button></header>
 <div id="jm" aria-live="polite"></div>
 <form id="jf"><input id="ji" maxlength="600" autocomplete="off" data-ph="jph" required/><button aria-label="Send">➤</button></form>
-<div class="jn" data-t="jnote"></div>
+<div class="jn" data-t="jnote">Gully is een AI en kan fouten maken. Voor zekerheid: boek direct via WhatsApp.</div>
 </div>
 
-<div class="bar" id="bar"><a class="btn" href="#boeken" data-t="cta"></a></div>
-<footer>Zeedijk 44 · 8660 De Panne · <span data-t="lic"></span> 385197</footer>
+<div class="bar" id="bar"><a class="btn" href="#boeken" data-t="cta">Boek je verblijf</a></div>
+<footer>Zeedijk 44 · 8660 De Panne · <span data-t="lic">Vergunningsnr.</span> 385197</footer>
 
 <script>
 const T={
@@ -358,8 +361,12 @@ function links(){
   const wm=T[document.documentElement.lang].wam+(ok?` (${a} → ${b})`:'');
   window.WM=wm;['lb','lb2'].forEach(i=>$(i).href=bk);
 }
+const SEO={nl:['Zeedijk 44 · Penthouse met zeezicht in De Panne','Gerenoveerd penthouse op de 9de verdieping met frontaal zeezicht en twee zonneterrassen.'],
+en:['Zeedijk 44 · Sea-view penthouse in De Panne','Renovated penthouse on the 9th floor with a frontal sea view and two sunny terraces, steps from the beach in De Panne.'],
+fr:['Zeedijk 44 · Penthouse vue mer à La Panne','Penthouse rénové au 9e étage avec vue frontale sur la mer et deux terrasses ensoleillées, à deux pas de la plage de La Panne.'],
+de:['Zeedijk 44 · Penthouse mit Meerblick in De Panne','Renoviertes Penthouse im 9. Stock mit Frontalblick aufs Meer und zwei Sonnenterrassen, direkt am Strand von De Panne.']};
 function setLang(l){
-  const t=T[l];document.documentElement.lang=l;
+  const t=T[l];document.documentElement.lang=l;document.title=SEO[l][0];document.querySelector('meta[name=description]').content=SEO[l][1];
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
   const AI=['water','brightness-high','arrow-down-up','wifi','egg-fried','cup-hot','basket','tv','laptop','flower1','p-circle','car-front','balloon-heart'];
   $('am').innerHTML=t.am.map((x,n)=>`<div class="chip"><i class="bi bi-${AI[n]}"></i>${x}</div>`).join('');
@@ -476,7 +483,7 @@ $('cf').onsubmit=e=>{
   open('https://wa.me/'+atob('MzI0NzI4MzAwNTQ=')+'?text='+encodeURIComponent(window.WM),'_blank','noopener');
 };
 const nav=$('nav'),bar=$('bar');
-addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40);bar.classList.toggle('show',scrollY>innerHeight*.7)},{passive:true});
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40);bar.classList.toggle('show',scrollY>innerHeight*.7&&$('boeken').getBoundingClientRect().top>innerHeight*.85)},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*80+'ms';io.observe(e)});
 </script>
